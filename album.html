@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 다산로교회 발자취 — 교회 앨범 슬라이드 쇼</title>
+  <meta name="description" content="2026년 다산로교회 교회 앨범 날짜별 풀스크린 슬라이드 쇼" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060B15'/%3E%3Cpath d='M32 14V50M21 26H43' stroke='%23F4D595' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-deep: #060B15;
+      --bg-mid: #0C1526;
+      --bg-horizon: #141F35;
+      --ivory: #F8F3E8;
+      --ivory-soft: #DFD7C6;
+      --muted: #9E9685;
+      --gold: #E4B96B;
+      --gold-bright: #F4D595;
+      --gold-dim: rgba(228, 185, 107, 0.28);
+      --gold-faint: rgba(228, 185, 107, 0.12);
+      --panel-bg: rgba(9, 15, 29, 0.86);
+      --panel-border: rgba(228, 185, 107, 0.24);
+      --font-serif: "Nanum Myeongjo", "Noto Serif KR", "AppleMyungjo", "Batang", Georgia, serif;
+      --font-sans: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-deep);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+    }
+
+    /* Ambient Layered Night Sky & Candlelight Backdrop */
+    .stage-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 72% 48% at 50% 106%, rgba(214, 152, 62, 0.22) 0%, rgba(164, 103, 38, 0.08) 42%, transparent 74%),
+        radial-gradient(ellipse 55% 45% at 18% 12%, rgba(36, 62, 112, 0.36) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 40% at 85% 18%, rgba(44, 65, 104, 0.25) 0%, transparent 65%),
+        linear-gradient(180deg, #060B15 0%, #0C1526 54%, #121B30 100%);
+    }
+
+    .candle-breath {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle 42vmax at 50% 96%, rgba(240, 188, 102, 0.14) 0%, rgba(228, 165, 78, 0.04) 45%, transparent 72%);
+      animation: candleBreath 8s ease-in-out infinite;
+    }
+
+    @keyframes candleBreath {
+      0%, 100% { opacity: 0.72; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+
+    #night-sky {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Ambient Photo Aura (Blurred Crossfade Backdrop for Photo Slides) */
+    .photo-aura-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+
+    .photo-aura-wrap.active {
+      opacity: 1;
+    }
+
+    .aura-layer {
+      position: absolute;
+      inset: -8%;
+      background-size: cover;
+      background-position: center;
+      filter: blur(48px) brightness(0.32) saturate(1.25);
+      transform: scale(1.1);
+      opacity: 0;
+      transition: opacity 1.15s ease;
+    }
+
+    .aura-layer.visible {
+      opacity: 1;
+    }
+
+    .aura-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 75% 75% at 50% 48%, rgba(6, 11, 21, 0.08) 0%, rgba(6, 11, 21, 0.62) 100%),
+        linear-gradient(180deg, rgba(6, 11, 21, 0.45) 0%, transparent 20%, transparent 72%, rgba(6, 11, 21, 0.82) 100%);
+    }
+
+    /* Subtle Framing Hairline */
+    .frame-border {
+      position: fixed;
+      inset: clamp(12px, 1.8vw, 26px);
+      z-index: 6;
+      pointer-events: none;
+      border: 1px solid rgba(228, 185, 107, 0.14);
+      border-radius: 4px;
+      transition: opacity 0.5s ease;
+    }
+
+    .frame-corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: rgba(228, 185, 107, 0.46);
+      border-style: solid;
+    }
+    .frame-corner.tl { top: -1px; left: -1px; border-width: 1.5px 0 0 1.5px; }
+    .frame-corner.tr { top: -1px; right: -1px; border-width: 1.5px 1.5px 0 0; }
+    .frame-corner.bl { bottom: -1px; left: -1px; border-width: 0 0 1.5px 1.5px; }
+    .frame-corner.br { bottom: -1px; right: -1px; border-width: 0 1.5px 1.5px 0; }
+
+    /* Top Watermark */
+    .top-watermark {
+      position: fixed;
+      top: clamp(20px, 2.8vw, 38px);
+      left: clamp(24px, 3.6vw, 52px);
+      right: clamp(24px, 3.6vw, 52px);
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      font-size: clamp(12px, 1.15vw, 18px);
+      letter-spacing: 0.14em;
+      color: rgba(244, 213, 149, 0.85);
+      font-weight: 600;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+    }
+
+    .top-watermark .church-label {
+      color: rgba(255, 253, 247, 0.86);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .top-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(9, 15, 29, 0.62);
+      border: 1px solid rgba(228, 185, 107, 0.32);
+      backdrop-filter: blur(10px);
+      font-size: clamp(12px, 1.05vw, 16px);
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+    }
+
+    /* Main Photo Stage */
+    #photo-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 76px clamp(24px, 4vw, 68px) 132px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.8s ease, padding 0.35s ease;
+    }
+
+    #photo-stage.active {
+      opacity: 1;
+    }
+
+    body.dock-hidden #photo-stage {
+      padding: 68px clamp(24px, 4vw, 68px) 44px;
+    }
+
+    body.captions-hidden #photo-stage {
+      padding: 72px clamp(20px, 3vw, 48px) 128px;
+    }
+
+    body.dock-hidden.captions-hidden #photo-stage {
+      padding: 40px clamp(20px, 3vw, 48px) 36px;
+    }
+
+    .photo-layer {
+      position: absolute;
+      inset: inherit;
+      padding: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity;
+    }
+
+    .photo-layer.visible {
+      opacity: 1;
+    }
+
+    .photo-frame {
+      position: relative;
+      max-width: 100%;
+      max-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.78),
+        0 0 0 1px rgba(228, 185, 107, 0.28),
+        0 0 60px rgba(228, 185, 107, 0.08);
+      background: #080E1A;
+    }
+
+    .photo-frame img {
+      display: block;
+      max-width: calc(100vw - clamp(48px, 8vw, 136px));
+      max-height: calc(100vh - 216px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      transform-origin: center center;
+      will-change: transform;
+      transition: max-height 0.35s ease;
+    }
+
+    body.dock-hidden .photo-frame img {
+      max-height: calc(100vh - 120px);
+    }
+
+    body.dock-hidden.captions-hidden .photo-frame img {
+      max-width: calc(100vw - clamp(40px, 6vw, 96px));
+      max-height: calc(100vh - 82px);
+    }
+
+    /* Gentle Ken Burns Animations */
+    @keyframes kbZoomIn {
+      from { transform: scale(1.0) translate3d(0, 0, 0); }
+      to   { transform: scale(1.055) translate3d(-0.6%, -0.4%, 0); }
+    }
+    @keyframes kbZoomOut {
+      from { transform: scale(1.055) translate3d(0.6%, -0.3%, 0); }
+      to   { transform: scale(1.0) translate3d(0, 0, 0); }
+    }
+    @keyframes kbSoft {
+      from { transform: scale(1.0) translate3d(0, 0, 0); }
+      to   { transform: scale(1.028) translate3d(0, -0.3%, 0); }
+    }
+
+    .kb-in {
+      animation: kbZoomIn var(--kb-dur, 7s) ease-out forwards;
+    }
+    .kb-out {
+      animation: kbZoomOut var(--kb-dur, 7s) ease-out forwards;
+    }
+    .kb-soft {
+      animation: kbSoft var(--kb-dur, 7s) ease-out forwards;
+    }
+
+    body.kb-paused .photo-frame img {
+      animation-play-state: paused !important;
+    }
+
+    /* Photo Lower-Third Caption */
+    .caption-bar {
+      position: fixed;
+      left: clamp(24px, 3.6vw, 56px);
+      right: clamp(24px, 3.6vw, 56px);
+      bottom: 124px;
+      z-index: 12;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.35s ease;
+    }
+
+    .caption-bar.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    body.dock-hidden .caption-bar {
+      bottom: clamp(24px, 3.4vh, 42px);
+    }
+
+    body.captions-hidden .caption-bar {
+      opacity: 0 !important;
+      transform: translateY(16px) !important;
+    }
+
+    .caption-card {
+      background: rgba(8, 14, 28, 0.78);
+      border: 1px solid rgba(228, 185, 107, 0.32);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 14px;
+      padding: 11px 18px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      max-width: min(680px, 72vw);
+    }
+
+    .caption-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 4px;
+    }
+
+    .caption-date-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(228, 185, 107, 0.2);
+      border: 1px solid rgba(244, 213, 149, 0.45);
+      color: var(--gold-bright);
+      font-size: clamp(11.5px, 0.95vw, 14px);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .caption-step-tag {
+      font-size: clamp(11.5px, 0.9vw, 13.5px);
+      color: var(--ivory-soft);
+      opacity: 0.8;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .caption-title {
+      font-size: clamp(1.05rem, 1.7vw, 1.72rem);
+      font-weight: 800;
+      color: #FFFDF8;
+      letter-spacing: 0.01em;
+      line-height: 1.26;
+      word-break: keep-all;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+    }
+
+    .caption-sub {
+      margin-top: 3px;
+      font-size: clamp(0.84rem, 1.05vw, 1.05rem);
+      color: var(--ivory-soft);
+      font-weight: 500;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+
+    /* Ceremony Cover / Chapter / Closing Overlay */
+    #ceremony-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 72px clamp(24px, 4vw, 60px) 132px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #ceremony-stage.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .ceremony-card {
+      text-align: center;
+      max-width: 1200px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(10px, 1.6vh, 22px);
+      transform: translateY(14px);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #ceremony-stage.active .ceremony-card {
+      transform: translateY(0);
+    }
+
+    .emblem-svg {
+      width: clamp(54px, 5.2vw, 82px);
+      height: clamp(54px, 5.2vw, 82px);
+      filter: drop-shadow(0 0 22px rgba(228, 185, 107, 0.42));
+    }
+
+    .flame-glow {
+      transform-origin: center bottom;
+      animation: flameFlicker 4.5s ease-in-out infinite;
+    }
+
+    @keyframes flameFlicker {
+      0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.95; }
+      35% { transform: scaleY(1.06) scaleX(0.96); opacity: 1; }
+      70% { transform: scaleY(0.97) scaleX(1.03); opacity: 0.88; }
+    }
+
+    .service-kicker {
+      font-size: clamp(0.95rem, 1.55vw, 1.75rem);
+      letter-spacing: 0.24em;
+      color: var(--gold-bright);
+      font-weight: 700;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+    }
+
+    .main-title {
+      font-size: clamp(2.1rem, 5.6vw, 5.8rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.24;
+      color: #FFFDF8;
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.72), 0 0 40px rgba(228, 185, 107, 0.18);
+      word-break: keep-all;
+      text-wrap: balance;
+    }
+
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      width: min(420px, 68vw);
+    }
+
+    .gold-divider::before,
+    .gold-divider::after {
+      content: "";
+      flex: 1;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, rgba(244, 213, 149, 0.75), transparent);
+    }
+
+    .gold-diamond {
+      width: 8px;
+      height: 8px;
+      background: var(--gold-bright);
+      transform: rotate(45deg);
+      box-shadow: 0 0 12px rgba(228, 185, 107, 0.8);
+      flex-shrink: 0;
+    }
+
+    .subtitle-text {
+      font-size: clamp(1.02rem, 1.7vw, 1.75rem);
+      line-height: 1.65;
+      color: var(--ivory-soft);
+      font-weight: 500;
+      max-width: 880px;
+      word-break: keep-all;
+    }
+
+    .verse-block {
+      margin-top: 4px;
+      padding: clamp(14px, 2vh, 22px) clamp(20px, 3vw, 38px);
+      border-radius: 14px;
+      background: rgba(14, 23, 42, 0.56);
+      border: 1px solid rgba(228, 185, 107, 0.24);
+      backdrop-filter: blur(10px);
+    }
+
+    .verse-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1rem, 1.55vw, 1.65rem);
+      line-height: 1.6;
+      color: #FFFDF7;
+      word-break: keep-all;
+    }
+
+    .verse-ref {
+      margin-top: 6px;
+      font-size: clamp(0.85rem, 1.1vw, 1.1rem);
+      color: var(--gold-bright);
+      letter-spacing: 0.1em;
+    }
+
+    .cover-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .cover-cta {
+      appearance: none;
+      border: 1px solid rgba(244, 213, 149, 0.72);
+      background: linear-gradient(135deg, rgba(228, 185, 107, 0.96), rgba(206, 152, 74, 0.95));
+      color: #0B1222;
+      font-family: var(--font-sans);
+      font-size: clamp(0.95rem, 1.25vw, 1.2rem);
+      font-weight: 800;
+      padding: 13px 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 34px rgba(228, 185, 107, 0.34);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .cover-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 42px rgba(228, 185, 107, 0.48);
+      filter: brightness(1.06);
+    }
+
+    .cover-secondary {
+      appearance: none;
+      border: 1px solid rgba(228, 185, 107, 0.38);
+      background: rgba(11, 18, 34, 0.72);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: clamp(0.9rem, 1.1vw, 1.05rem);
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cover-secondary:hover {
+      background: rgba(228, 185, 107, 0.16);
+      border-color: var(--gold-bright);
+    }
+
+    .cover-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 18px;
+      font-size: clamp(12px, 0.95vw, 14px);
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* Hairline Autoplay Progress Bar */
+    .progress-track {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      z-index: 30;
+      background: rgba(228, 185, 107, 0.12);
+      pointer-events: none;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(228, 185, 107, 0.7), var(--gold-bright));
+      box-shadow: 0 0 12px rgba(244, 213, 149, 0.65);
+    }
+
+    /* Bottom Control Dock */
+    .control-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      z-index: 24;
+      width: min(1140px, calc(100vw - 24px));
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 16px 46px rgba(0, 0, 0, 0.58);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    body.dock-hidden .control-dock {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(18px);
+    }
+
+    .timeline-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .timeline-row::-webkit-scrollbar { display: none; }
+
+    .month-chip {
+      appearance: none;
+      border: 1px solid rgba(228, 185, 107, 0.2);
+      background: rgba(255, 248, 232, 0.04);
+      color: var(--ivory-soft);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .month-chip:hover {
+      background: rgba(228, 185, 107, 0.16);
+      border-color: rgba(228, 185, 107, 0.45);
+      color: #FFFDF8;
+    }
+
+    .month-chip.active {
+      background: rgba(228, 185, 107, 0.26);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(228, 185, 107, 0.24);
+      background: rgba(255, 248, 232, 0.06);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .btn:hover {
+      background: rgba(228, 185, 107, 0.18);
+      border-color: rgba(228, 185, 107, 0.48);
+    }
+
+    .btn.primary {
+      background: rgba(228, 185, 107, 0.24);
+      border-color: rgba(244, 213, 149, 0.56);
+      color: var(--gold-bright);
+    }
+
+    .btn.primary:hover {
+      background: rgba(228, 185, 107, 0.34);
+    }
+
+    .btn.active-toggle {
+      background: rgba(228, 185, 107, 0.26);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .btn.icon-only {
+      padding: 7px 10px;
+    }
+
+    .speed-select {
+      appearance: none;
+      border: 1px solid rgba(228, 185, 107, 0.26);
+      background: rgba(15, 24, 43, 0.92);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .slide-counter {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      font-variant-numeric: tabular-nums;
+      padding: 0 6px;
+    }
+
+    /* Side Navigation Click Zones */
+    .nav-zone {
+      position: fixed;
+      top: 70px;
+      bottom: 130px;
+      width: 68px;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .nav-zone:hover {
+      opacity: 1;
+    }
+
+    .nav-zone.prev { left: 10px; }
+    .nav-zone.next { right: 10px; }
+
+    .nav-arrow-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(9, 15, 29, 0.72);
+      border: 1px solid rgba(228, 185, 107, 0.42);
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    /* Floating Show Dock Trigger when Hidden */
+    .reveal-dock-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 16px;
+      z-index: 26;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    body.dock-hidden .reveal-dock-btn:hover {
+      opacity: 1;
+    }
+
+    body.dock-hidden .reveal-dock-btn {
+      pointer-events: auto;
+      opacity: 0.22;
+    }
+
+    /* BGM Popover */
+    .bgm-popover {
+      position: fixed;
+      left: 50%;
+      bottom: 122px;
+      transform: translateX(-50%) translateY(10px);
+      z-index: 28;
+      width: min(400px, calc(100vw - 28px));
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(10, 17, 32, 0.96);
+      border: 1px solid rgba(228, 185, 107, 0.3);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .bgm-popover.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .bgm-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      color: var(--gold-bright);
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .bgm-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--ivory-soft);
+    }
+
+    .bgm-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--gold);
+    }
+
+    .bgm-dropzone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 14px 12px;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: 1.5px dashed rgba(228, 185, 107, 0.36);
+      background: rgba(228, 185, 107, 0.06);
+      color: var(--ivory-soft);
+      font-size: 12px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .bgm-dropzone:hover {
+      background: rgba(228, 185, 107, 0.14);
+      border-color: var(--gold-bright);
+    }
+
+    /* Gallery / Date Index Modal */
+    .gallery-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 42;
+      background: rgba(4, 8, 18, 0.82);
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(12px, 2.5vw, 32px);
+    }
+
+    .gallery-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .gallery-modal {
+      width: min(1160px, 100%);
+      max-height: 90vh;
+      background: rgba(10, 17, 32, 0.96);
+      border: 1px solid rgba(228, 185, 107, 0.28);
+      border-radius: 18px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .gallery-header {
+      padding: 16px 22px;
+      border-bottom: 1px solid rgba(228, 185, 107, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .gallery-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ivory);
+    }
+
+    .gallery-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .gallery-body {
+      padding: 18px 22px 26px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .chapter-section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(228, 185, 107, 0.14);
+    }
+
+    .chapter-date-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(228, 185, 107, 0.2);
+      color: var(--gold-bright);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .chapter-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ivory);
+    }
+
+    .chapter-count {
+      font-size: 12px;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    .thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 12px;
+    }
+
+    .thumb-card {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px solid rgba(228, 185, 107, 0.18);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .thumb-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-bright);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .thumb-card.current {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 2px rgba(244, 213, 149, 0.45);
+    }
+
+    .thumb-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: #0A1220;
+    }
+
+    .thumb-meta {
+      padding: 7px 9px;
+      font-size: 11.5px;
+      color: var(--ivory-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .thumb-num {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(6, 11, 21, 0.78);
+      color: var(--gold-bright);
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Blackout Screen */
+    .blackout-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: #020408;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.7s ease;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 24px;
+    }
+
+    .blackout-screen.active {
+      opacity: 1;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .blackout-hint {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.24);
+      letter-spacing: 0.08em;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 70;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(12, 20, 38, 0.94);
+      border: 1px solid rgba(228, 185, 107, 0.4);
+      color: var(--ivory);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 720px) {
+      .caption-card { max-width: 100%; }
+      .nav-zone { width: 44px; }
+      .btn .hide-sm { display: none; }
+      .thumb-grid { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Night Sky Backdrop -->
+  <div class="stage-backdrop"></div>
+  <div class="candle-breath"></div>
+  <canvas id="night-sky"></canvas>
+
+  <!-- Blurred Photo Ambient Backdrop -->
+  <div id="photo-aura-wrap" class="photo-aura-wrap">
+    <div id="aura-a" class="aura-layer"></div>
+    <div id="aura-b" class="aura-layer"></div>
+    <div class="aura-vignette"></div>
+  </div>
+
+  <!-- Gold Framing Hairline -->
+  <div class="frame-border">
+    <span class="frame-corner tl"></span>
+    <span class="frame-corner tr"></span>
+    <span class="frame-corner bl"></span>
+    <span class="frame-corner br"></span>
+  </div>
+
+  <!-- Top Minimal Watermark -->
+  <header class="top-watermark">
+    <div class="church-label">
+      <span>다산로교회</span>
+    </div>
+    <div id="top-badge" class="top-badge-pill">2026 교회 앨범</div>
+  </header>
+
+  <!-- Dual-Layer Photo Crossfade Stage -->
+  <main id="photo-stage" aria-live="polite">
+    <div id="photo-layer-a" class="photo-layer">
+      <div class="photo-frame"><img id="photo-img-a" alt="" /></div>
+    </div>
+    <div id="photo-layer-b" class="photo-layer">
+      <div class="photo-frame"><img id="photo-img-b" alt="" /></div>
+    </div>
+  </main>
+
+  <!-- Lower-Third Date & Event Caption -->
+  <div id="caption-bar" class="caption-bar">
+    <div class="caption-card">
+      <div class="caption-meta-row">
+        <span id="caption-date" class="caption-date-pill">2026년 1월</span>
+        <span id="caption-step" class="caption-step-tag">1 / 43</span>
+      </div>
+      <div id="caption-title" class="caption-title">신년 교사 기도회</div>
+      <div id="caption-sub" class="caption-sub">새해를 기도로 열어가는 다산로교회 교사들</div>
+    </div>
+  </div>
+
+  <!-- Ceremony Cover / Chapter Card / Closing Overlay -->
+  <section id="ceremony-stage" class="active" aria-live="polite">
+    <div id="ceremony-card" class="ceremony-card"></div>
+  </section>
+
+  <!-- Side Hover Arrows -->
+  <div class="nav-zone prev" id="zone-prev" title="이전 슬라이드 (←)">
+    <div class="nav-arrow-circle">‹</div>
+  </div>
+  <div class="nav-zone next" id="zone-next" title="다음 슬라이드 (→)">
+    <div class="nav-arrow-circle">›</div>
+  </div>
+
+  <!-- Bottom Control Dock -->
+  <nav class="control-dock" aria-label="슬라이드 쇼 제어">
+    <div id="timeline-row" class="timeline-row" aria-label="2026년 월별 타임라인"></div>
+    <div class="controls-row">
+      <div class="ctrl-group">
+        <button id="btn-prev" class="btn icon-only" title="이전 (←)">◀</button>
+        <button id="btn-play" class="btn primary" title="재생 / 일시정지 (Space)">▶ 재생</button>
+        <button id="btn-next" class="btn icon-only" title="다음 (→)">▶</button>
+        <span id="slide-counter" class="slide-counter">표지</span>
+      </div>
+
+      <div class="ctrl-group">
+        <select id="speed-select" class="speed-select" title="사진 전환 간격">
+          <option value="4">4초</option>
+          <option value="6" selected>6초</option>
+          <option value="8">8초</option>
+          <option value="10">10초</option>
+          <option value="12">12초</option>
+        </select>
+        <button id="btn-sort" class="btn" title="날짜 정렬 순서 전환">📅 <span class="hide-sm">1월→12월</span></button>
+        <button id="btn-chapter" class="btn" title="행사 전환 시 챕터 표지 표시">챕터 표지</button>
+        <button id="btn-kenburns" class="btn active-toggle" title="부드러운 확대 모션 (K)">모션 ON</button>
+        <button id="btn-caption" class="btn active-toggle" title="날짜·제목 자막 표시 (C)">자막 ON</button>
+        <button id="btn-bgm" class="btn" title="배경음악 설정">♪ BGM</button>
+        <button id="btn-gallery" class="btn" title="날짜별 전체 사진 보기 (G)">목차 (43)</button>
+        <button id="btn-blackout" class="btn icon-only" title="화면 암전 (B)">암전</button>
+        <button id="btn-hide" class="btn icon-only" title="컨트롤 숨기기 (H)">숨김</button>
+        <button id="btn-fullscreen" class="btn icon-only" title="전체화면 (F)">⛶</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Subtle Reveal Dock Button -->
+  <button id="btn-reveal-dock" class="btn reveal-dock-btn" title="컨트롤 보이기 (H)">컨트롤 보이기</button>
+
+  <!-- BGM Popover -->
+  <div id="bgm-popover" class="bgm-popover" role="dialog" aria-label="배경음악 설정">
+    <div class="bgm-header">
+      <span>예배 배경 음악 (BGM)</span>
+      <button id="btn-close-bgm" class="btn" style="padding:3px 9px; font-size:11.5px;">닫기</button>
+    </div>
+    <div class="bgm-row">
+      <button id="btn-bgm-toggle" class="btn primary">▶ 음악 재생</button>
+      <span id="bgm-track-name" style="flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">holy_night_2.mp3</span>
+    </div>
+    <div class="bgm-row">
+      <span>음량</span>
+      <input id="bgm-volume" type="range" min="0" max="1" step="0.02" value="0.55" />
+      <span id="bgm-vol-label" style="width:36px; text-align:right; font-variant-numeric:tabular-nums;">55%</span>
+    </div>
+    <label class="bgm-row" style="cursor:pointer;">
+      <input id="bgm-sync" type="checkbox" checked style="accent-color:var(--gold);" />
+      <span>슬라이드 재생 시 BGM 함께 자동 시작</span>
+    </label>
+    <label class="bgm-dropzone" for="bgm-file-input">
+      <strong style="color:var(--gold-bright);">다른 음원 파일 불러오기 (MP3 · WAV · M4A)</strong>
+      <span>클릭하여 교회 PC의 찬양 음원으로 변경할 수 있습니다</span>
+      <input id="bgm-file-input" type="file" accept="audio/*" style="display:none;" />
+    </label>
+  </div>
+
+  <!-- Gallery / Chronological Index Modal -->
+  <div id="gallery-backdrop" class="gallery-backdrop" role="dialog" aria-modal="true" aria-label="2026년 날짜별 사진 목차">
+    <div class="gallery-modal">
+      <div class="gallery-header">
+        <div>
+          <div class="gallery-title">2026년 다산로교회 날짜별 앨범 목차</div>
+          <div class="gallery-sub">총 43장 · 1월 신년 교사 기도회부터 12월 27일 수료예배까지 날짜순 정렬 · 클릭하면 바로 이동합니다</div>
+        </div>
+        <div class="ctrl-group">
+          <a href="index.html" class="btn" style="text-decoration:none;">감사와 소망 슬라이드 →</a>
+          <button id="btn-gallery-sort" class="btn">정렬: 1월 → 12월</button>
+          <button id="btn-close-gallery" class="btn primary">닫기</button>
+        </div>
+      </div>
+      <div id="gallery-body" class="gallery-body"></div>
+    </div>
+  </div>
+
+  <!-- Blackout Overlay -->
+  <div id="blackout-screen" class="blackout-screen">
+    <span class="blackout-hint">화면을 클릭하거나 B 키를 누르면 복귀합니다</span>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="progress-track">
+    <div id="progress-fill" class="progress-fill"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <audio id="bgm-audio" loop preload="auto" src="holy_night_2.mp3"></audio>
+
+  <script>
+    const PHOTOS_DATA = [
+      { index: 1, src: "photos-2026/photo_01.jpg", sortKey: "2026-01-01", dateLabel: "2026년 1월", month: "1월", chapter: "신년 교사 기도회", caption: "새해를 기도로 열어가는 다산로교회 교사들", orientation: "square", isCollage: true },
+      { index: 2, src: "photos-2026/photo_02.jpg", sortKey: "2026-01-25", dateLabel: "2026년 1월", month: "1월", chapter: "예배위원회 헌신예배", caption: "은혜의 예배를 섬기는 예배위원회 헌신", orientation: "portrait", isCollage: true },
+      { index: 3, src: "photos-2026/photo_03.jpg", sortKey: "2026-02-15", dateLabel: "2026년 2월", month: "2월", chapter: "설 맞이 만두 빚기 대회", caption: "온 성도가 함께 웃으며 빚은 따뜻한 명절 교제", orientation: "portrait", isCollage: true },
+      { index: 4, src: "photos-2026/photo_04.jpg", sortKey: "2026-02-15", dateLabel: "2026년 2월", month: "2월", chapter: "설 맞이 만두 빚기 대회", caption: "기쁨과 나눔이 넘쳤던 설 맞이 교제의 시간", orientation: "portrait", isCollage: true },
+      { index: 5, src: "photos-2026/photo_05.jpg", sortKey: "2026-03-22", dateLabel: "2026년 3월", month: "3월", chapter: "전도위원회 헌신예배", caption: "복음의 증인으로 다짐한 전도위원회 헌신예배", orientation: "portrait", isCollage: true },
+      { index: 6, src: "photos-2026/photo_06.jpg", sortKey: "2026-05-10", dateLabel: "2026년 5월", month: "5월", chapter: "2026 효도잔치", caption: "어르신들을 공경하며 사랑으로 섬긴 감사의 자리", orientation: "portrait", isCollage: true },
+      { index: 7, src: "photos-2026/photo_07.jpg", sortKey: "2026-05-10", dateLabel: "2026년 5월", month: "5월", chapter: "2026 효도잔치", caption: "환한 미소와 정성 어린 선물로 나눈 기쁨", orientation: "portrait", isCollage: true },
+      { index: 8, src: "photos-2026/photo_08.jpg", sortKey: "2026-05-10", dateLabel: "2026년 5월", month: "5월", chapter: "2026 효도잔치", caption: "모든 세대가 하나로 어우러진 따뜻한 잔치", orientation: "portrait", isCollage: true },
+      { index: 9, src: "photos-2026/photo_09.jpg", sortKey: "2026-06-14", dateLabel: "2026년 6월", month: "6월", chapter: "행복축제 2026 그리고 오케스트라", caption: "아름다운 선율과 초청의 기쁨이 함께한 행복축제", orientation: "portrait", isCollage: true },
+      { index: 10, src: "photos-2026/photo_10.jpg", sortKey: "2026-07-05", dateLabel: "2026년 7월 5일", month: "7월", chapter: "2026 새가족 수료식", caption: "다산로교회의 한 가족이 된 새가족을 축복하며", orientation: "landscape", isCollage: true },
+      { index: 11, src: "photos-2026/photo_11.jpg", sortKey: "2026-08-09", dateLabel: "2026년 8월 9일", month: "8월", chapter: "교육위원회(교사) 헌신예배", caption: "다음 세대를 믿음으로 세우는 교사들의 다짐", orientation: "portrait", isCollage: true },
+      { index: 12, src: "photos-2026/photo_12.jpg", sortKey: "2026-09-26", dateLabel: "2026년 9월", month: "9월", chapter: "2026 기관별 찬양대회", caption: "각 기관이 한마음으로 올려드린 기쁨의 찬양", orientation: "square", isCollage: true },
+      { index: 13, src: "photos-2026/photo_13.jpg", sortKey: "2026-09-26", dateLabel: "2026년 9월", month: "9월", chapter: "2026 기관별 찬양대회", caption: "은혜와 감동이 가득했던 시상과 축하의 순간", orientation: "square", isCollage: true },
+      { index: 14, src: "photos-2026/photo_14.jpg", sortKey: "2026-11-06", dateLabel: "2026년 11월", month: "11월", chapter: "2026 홈커밍데이", caption: "반가운 만남과 찬양으로 채워진 홈커밍데이", orientation: "square", isCollage: true },
+      { index: 15, src: "photos-2026/photo_15.jpg", sortKey: "2026-12-10T14:30:00", dateLabel: "2026년 12월", month: "12월", chapter: "약수역 성탄 트리 설치", caption: "기쁘다 구주 오셨네 — 이웃과 나누는 성탄의 빛", orientation: "landscape", isCollage: false },
+      { index: 16, src: "photos-2026/photo_16.jpg", sortKey: "2026-12-10T14:31:00", dateLabel: "2026년 12월", month: "12월", chapter: "약수역 성탄 트리 설치", caption: "화사한 꽃과 불빛으로 장식된 성탄 트리", orientation: "landscape", isCollage: false },
+      { index: 17, src: "photos-2026/photo_17.jpg", sortKey: "2026-12-10T14:32:00", dateLabel: "2026년 12월", month: "12월", chapter: "약수역 성탄 트리 설치", caption: "지나가는 이웃들에게 성탄의 소식을 전하며", orientation: "portrait", isCollage: false },
+      { index: 18, src: "photos-2026/photo_18.jpg", sortKey: "2026-12-10T14:33:00", dateLabel: "2026년 12월", month: "12월", chapter: "약수역 성탄 트리 설치", caption: "약수역을 밝힌 다산로교회 성탄 트리", orientation: "portrait", isCollage: false },
+      { index: 19, src: "photos-2026/photo_19.jpg", sortKey: "2026-12-10T14:38:00", dateLabel: "2026년 12월", month: "12월", chapter: "약수역 성탄 트리 설치", caption: "성탄 트리를 함께 세운 섬김의 손길들", orientation: "portrait", isCollage: false },
+      { index: 20, src: "photos-2026/photo_20.jpg", sortKey: "2026-12-25T11:37:01", dateLabel: "2026년 12월 25일", month: "12월", chapter: "성탄축하예배 · 청년부 찬양", caption: "예수님의 탄생을 기뻐하며 드린 성탄축하예배", orientation: "landscape", isCollage: false },
+      { index: 21, src: "photos-2026/photo_21.jpg", sortKey: "2026-12-25T11:37:07", dateLabel: "2026년 12월 25일", month: "12월", chapter: "성탄축하예배 · 청년부 찬양", caption: "온 성도가 함께한 거룩한 성탄의 아침", orientation: "landscape", isCollage: false },
+      { index: 22, src: "photos-2026/photo_22.jpg", sortKey: "2026-12-25T11:37:13", dateLabel: "2026년 12월 25일", month: "12월", chapter: "성탄축하예배 · 청년부 찬양", caption: "기타와 악기로 정성껏 준비한 찬양 연주", orientation: "landscape", isCollage: false },
+      { index: 23, src: "photos-2026/photo_23.jpg", sortKey: "2026-12-25T11:37:23", dateLabel: "2026년 12월 25일", month: "12월", chapter: "성탄축하예배 · 청년부 찬양", caption: "기쁨으로 반주하는 청년부 찬양팀", orientation: "landscape", isCollage: false },
+      { index: 24, src: "photos-2026/photo_24.jpg", sortKey: "2026-12-25T11:38:15", dateLabel: "2026년 12월 25일", month: "12월", chapter: "성탄축하예배 · 청년부 찬양", caption: "오 거룩한 밤 — 임마누엘 주님을 찬양하며", orientation: "landscape", isCollage: false },
+      { index: 25, src: "photos-2026/photo_25.jpg", sortKey: "2026-12-25T11:39:40", dateLabel: "2026년 12월 25일", month: "12월", chapter: "성탄축하예배 · 청년부 찬양", caption: "한마음으로 화음을 맞추는 어쿠스틱 찬양", orientation: "landscape", isCollage: false },
+      { index: 26, src: "photos-2026/photo_26.jpg", sortKey: "2026-12-25T11:39:47", dateLabel: "2026년 12월 25일", month: "12월", chapter: "성탄축하예배 · 청년부 찬양", caption: "진심을 담아 올려드린 성탄 특별 찬양", orientation: "landscape", isCollage: false },
+      { index: 27, src: "photos-2026/photo_27.jpg", sortKey: "2026-12-25T11:39:50", dateLabel: "2026년 12월 25일", month: "12월", chapter: "성탄축하예배 · 청년부 찬양", caption: "우리의 구원 예수, 임마누엘을 노래하며", orientation: "landscape", isCollage: false },
+      { index: 28, src: "photos-2026/photo_28.jpg", sortKey: "2026-12-25T11:39:54", dateLabel: "2026년 12월 25일", month: "12월", chapter: "성탄축하예배 · 청년부 찬양", caption: "따뜻한 베이스 선율로 채워진 예배당", orientation: "landscape", isCollage: false },
+      { index: 29, src: "photos-2026/photo_29.jpg", sortKey: "2026-12-25T11:43:26", dateLabel: "2026년 12월 25일", month: "12월", chapter: "성탄축하예배 · 청년부 찬양", caption: "은혜와 감사가 넘쳤던 2026 성탄절", orientation: "landscape", isCollage: false },
+      { index: 30, src: "photos-2026/photo_30.jpg", sortKey: "2026-12-27T12:07:00", dateLabel: "2026년 12월 27일", month: "12월", chapter: "유길선 안수집사 은퇴 감사 예식", caption: "오랜 헌신과 충성에 감사를 전하는 순간", orientation: "landscape", isCollage: false },
+      { index: 31, src: "photos-2026/photo_31.jpg", sortKey: "2026-12-27T12:07:03", dateLabel: "2026년 12월 27일", month: "12월", chapter: "유길선 안수집사 은퇴 감사 예식", caption: "기쁨의 하이파이브로 축복하는 아름다운 동행", orientation: "landscape", isCollage: false },
+      { index: 32, src: "photos-2026/photo_32.jpg", sortKey: "2026-12-27T12:07:06", dateLabel: "2026년 12월 27일", month: "12월", chapter: "유길선 안수집사 은퇴 감사 예식", caption: "온 성도의 박수 속에 나눈 감사의 인사", orientation: "landscape", isCollage: false },
+      { index: 33, src: "photos-2026/photo_33.jpg", sortKey: "2026-12-27T12:09:38", dateLabel: "2026년 12월 27일", month: "12월", chapter: "유길선 안수집사 은퇴 감사 예식", caption: "축사를 겸한 권면 — 변함없는 결실과 청청한 믿음", orientation: "landscape", isCollage: false },
+      { index: 34, src: "photos-2026/photo_34.jpg", sortKey: "2026-12-27T12:11:26", dateLabel: "2026년 12월 27일", month: "12월", chapter: "유길선 안수집사 은퇴 감사 예식", caption: "마음을 담아 전하는 은퇴 감사 인사", orientation: "landscape", isCollage: false },
+      { index: 35, src: "photos-2026/photo_35.jpg", sortKey: "2026-12-27T12:11:35", dateLabel: "2026년 12월 27일", month: "12월", chapter: "유길선 안수집사 은퇴 감사 예식", caption: "믿음의 어른으로 앞으로도 함께할 귀한 걸음", orientation: "landscape", isCollage: false },
+      { index: 36, src: "photos-2026/photo_36.jpg", sortKey: "2026-12-27T12:13:04", dateLabel: "2026년 12월 27일", month: "12월", chapter: "유길선 안수집사 은퇴 감사 예식", caption: "감사와 존경의 마음을 담은 꽃다발 증정", orientation: "landscape", isCollage: false },
+      { index: 37, src: "photos-2026/photo_37.jpg", sortKey: "2026-12-27T14:43:06", dateLabel: "2026년 12월 27일", month: "12월", chapter: "수료예배 및 장학금 수여", caption: "새로운 시작을 축복하며 함께 선 다음 세대", orientation: "landscape", isCollage: false },
+      { index: 38, src: "photos-2026/photo_38.jpg", sortKey: "2026-12-27T14:43:58", dateLabel: "2026년 12월 27일", month: "12월", chapter: "수료예배 및 장학금 수여", caption: "하나님이 예비하신 그 문을 향해 나아가는 발걸음", orientation: "landscape", isCollage: false },
+      { index: 39, src: "photos-2026/photo_39.jpg", sortKey: "2026-12-27T14:44:03", dateLabel: "2026년 12월 27일", month: "12월", chapter: "수료예배 및 장학금 수여", caption: "믿음 안에서 자라나는 자녀들을 격려하며", orientation: "landscape", isCollage: false },
+      { index: 40, src: "photos-2026/photo_40.jpg", sortKey: "2026-12-27T14:44:12", dateLabel: "2026년 12월 27일", month: "12월", chapter: "수료예배 및 장학금 수여", caption: "교회의 사랑과 기도를 담아 장학금 수여", orientation: "landscape", isCollage: false },
+      { index: 41, src: "photos-2026/photo_41.jpg", sortKey: "2026-12-27T14:45:47", dateLabel: "2026년 12월 27일", month: "12월", chapter: "수료예배 및 장학금 수여", caption: "축복의 박수 속에 전달되는 장학금", orientation: "landscape", isCollage: false },
+      { index: 42, src: "photos-2026/photo_42.jpg", sortKey: "2026-12-27T14:45:49", dateLabel: "2026년 12월 27일", month: "12월", chapter: "수료예배 및 장학금 수여", caption: "앞날을 응원하며 기쁨으로 나누는 축복", orientation: "landscape", isCollage: false },
+      { index: 43, src: "photos-2026/photo_43.jpg", sortKey: "2026-12-27T14:45:54", dateLabel: "2026년 12월 27일", month: "12월", chapter: "수료예배 및 장학금 수여", caption: "2026년을 아름답게 마무리한 수료예배", orientation: "landscape", isCollage: false }
+    ];
+
+    const state = {
+      sortOrder: "asc", // "asc" (1월 -> 12월) | "desc" (12월 -> 1월)
+      includeChapters: false,
+      kenBurns: true,
+      showCaptions: true,
+      intervalSec: 6,
+      isPlaying: false,
+      currentSlide: 0,
+      activeLayer: "a",
+      slides: [],
+      timerStart: 0,
+      rafId: null,
+      hideDockTimer: null,
+      manualDockHidden: false
+    };
+
+    // DOM Elements
+    const photoStage = document.getElementById("photo-stage");
+    const photoAuraWrap = document.getElementById("photo-aura-wrap");
+    const auraA = document.getElementById("aura-a");
+    const auraB = document.getElementById("aura-b");
+    const layerA = document.getElementById("photo-layer-a");
+    const layerB = document.getElementById("photo-layer-b");
+    const imgA = document.getElementById("photo-img-a");
+    const imgB = document.getElementById("photo-img-b");
+    const ceremonyStage = document.getElementById("ceremony-stage");
+    const ceremonyCard = document.getElementById("ceremony-card");
+    const captionBar = document.getElementById("caption-bar");
+    const captionDate = document.getElementById("caption-date");
+    const captionStep = document.getElementById("caption-step");
+    const captionTitle = document.getElementById("caption-title");
+    const captionSub = document.getElementById("caption-sub");
+    const topBadge = document.getElementById("top-badge");
+    const timelineRow = document.getElementById("timeline-row");
+    const slideCounter = document.getElementById("slide-counter");
+    const progressFill = document.getElementById("progress-fill");
+    const btnPlay = document.getElementById("btn-play");
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+    const speedSelect = document.getElementById("speed-select");
+    const btnSort = document.getElementById("btn-sort");
+    const btnChapter = document.getElementById("btn-chapter");
+    const btnKenBurns = document.getElementById("btn-kenburns");
+    const btnCaption = document.getElementById("btn-caption");
+    const btnBgm = document.getElementById("btn-bgm");
+    const btnGallery = document.getElementById("btn-gallery");
+    const btnBlackout = document.getElementById("btn-blackout");
+    const btnHide = document.getElementById("btn-hide");
+    const btnFullscreen = document.getElementById("btn-fullscreen");
+    const btnRevealDock = document.getElementById("btn-reveal-dock");
+    const bgmPopover = document.getElementById("bgm-popover");
+    const btnCloseBgm = document.getElementById("btn-close-bgm");
+    const btnBgmToggle = document.getElementById("btn-bgm-toggle");
+    const bgmTrackName = document.getElementById("bgm-track-name");
+    const bgmVolume = document.getElementById("bgm-volume");
+    const bgmVolLabel = document.getElementById("bgm-vol-label");
+    const bgmSync = document.getElementById("bgm-sync");
+    const bgmFileInput = document.getElementById("bgm-file-input");
+    const bgmAudio = document.getElementById("bgm-audio");
+    const galleryBackdrop = document.getElementById("gallery-backdrop");
+    const galleryBody = document.getElementById("gallery-body");
+    const btnCloseGallery = document.getElementById("btn-close-gallery");
+    const btnGallerySort = document.getElementById("btn-gallery-sort");
+    const blackoutScreen = document.getElementById("blackout-screen");
+    const toastEl = document.getElementById("toast");
+
+    const preloaded = new Set();
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function getSortedPhotos() {
+      const copy = [...PHOTOS_DATA];
+      copy.sort((a, b) => {
+        const cmp = a.sortKey.localeCompare(b.sortKey) || (a.index - b.index);
+        return state.sortOrder === "asc" ? cmp : -cmp;
+      });
+      return copy;
+    }
+
+    function buildSlides() {
+      const photos = getSortedPhotos();
+      const slides = [{ type: "cover" }];
+      let lastChapter = null;
+
+      photos.forEach((p, idx) => {
+        if (state.includeChapters && p.chapter !== lastChapter) {
+          slides.push({
+            type: "chapter",
+            dateLabel: p.dateLabel,
+            month: p.month,
+            chapter: p.chapter,
+            photoCount: photos.filter(x => x.chapter === p.chapter).length
+          });
+          lastChapter = p.chapter;
+        }
+        slides.push({
+          type: "photo",
+          photo: p,
+          photoNum: idx + 1,
+          photoTotal: photos.length
+        });
+      });
+
+      slides.push({ type: "closing" });
+      state.slides = slides;
+      buildTimeline(photos);
+      buildGallery(photos);
+    }
+
+    function buildTimeline(photos) {
+      timelineRow.innerHTML = "";
+
+      const coverBtn = document.createElement("button");
+      coverBtn.className = "month-chip";
+      coverBtn.textContent = "표지";
+      coverBtn.dataset.targetType = "cover";
+      coverBtn.onclick = () => goToSlide(0);
+      timelineRow.appendChild(coverBtn);
+
+      const seenMonths = [];
+      photos.forEach(p => {
+        if (!seenMonths.includes(p.month)) seenMonths.push(p.month);
+      });
+
+      seenMonths.forEach(m => {
+        const btn = document.createElement("button");
+        btn.className = "month-chip";
+        const count = photos.filter(p => p.month === m).length;
+        btn.textContent = `${m} (${count})`;
+        btn.dataset.month = m;
+        btn.onclick = () => {
+          const targetIdx = state.slides.findIndex(
+            s => (s.type === "chapter" && s.month === m) || (s.type === "photo" && s.photo.month === m)
+          );
+          if (targetIdx >= 0) goToSlide(targetIdx);
+        };
+        timelineRow.appendChild(btn);
+      });
+
+      const endBtn = document.createElement("button");
+      endBtn.className = "month-chip";
+      endBtn.textContent = "엔딩";
+      endBtn.dataset.targetType = "closing";
+      endBtn.onclick = () => goToSlide(state.slides.length - 1);
+      timelineRow.appendChild(endBtn);
+    }
+
+    function buildGallery(photos) {
+      galleryBody.innerHTML = "";
+      const groups = [];
+      photos.forEach((p, idx) => {
+        let g = groups[groups.length - 1];
+        if (!g || g.chapter !== p.chapter) {
+          g = { chapter: p.chapter, dateLabel: p.dateLabel, items: [] };
+          groups.push(g);
+        }
+        g.items.push({ photo: p, photoNum: idx + 1 });
+      });
+
+      groups.forEach(g => {
+        const sec = document.createElement("section");
+        sec.innerHTML = `
+          <div class="chapter-section-title">
+            <span class="chapter-date-badge">${g.dateLabel}</span>
+            <span class="chapter-name">${g.chapter}</span>
+            <span class="chapter-count">${g.items.length}장</span>
+          </div>
+          <div class="thumb-grid"></div>
+        `;
+        const grid = sec.querySelector(".thumb-grid");
+        g.items.forEach(({ photo, photoNum }) => {
+          const card = document.createElement("div");
+          card.className = "thumb-card";
+          card.dataset.photoIndex = photo.index;
+          card.innerHTML = `
+            <span class="thumb-num">${String(photoNum).padStart(2, "0")}</span>
+            <img loading="lazy" src="${photo.src}" alt="${photo.chapter}" />
+            <div class="thumb-meta">${photo.caption}</div>
+          `;
+          card.onclick = () => {
+            const slideIdx = state.slides.findIndex(s => s.type === "photo" && s.photo.index === photo.index);
+            if (slideIdx >= 0) {
+              closeGallery();
+              goToSlide(slideIdx);
+            }
+          };
+          grid.appendChild(card);
+        });
+        galleryBody.appendChild(sec);
+      });
+    }
+
+    function preloadAround(slideIdx) {
+      for (let offset = 1; offset <= 3; offset++) {
+        const idx = (slideIdx + offset) % state.slides.length;
+        const s = state.slides[idx];
+        if (s && s.type === "photo" && !preloaded.has(s.photo.src)) {
+          const img = new Image();
+          img.src = s.photo.src;
+          preloaded.add(s.photo.src);
+        }
+      }
+    }
+
+    function renderCeremony(slide) {
+      if (slide.type === "cover") {
+        ceremonyCard.innerHTML = `
+          <svg class="emblem-svg" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <circle cx="40" cy="40" r="34" stroke="rgba(228,185,107,0.35)" stroke-width="1.2" />
+            <path d="M40 16V62M26 30H54" stroke="#F4D595" stroke-width="2.4" stroke-linecap="round" />
+            <path class="flame-glow" d="M40 8C42.5 12 44 15 40 19C36 15 37.5 12 40 8Z" fill="#F4D595" />
+          </svg>
+          <div class="service-kicker">2026 다산로교회 교회 앨범</div>
+          <h1 class="main-title">함께 걸어온 은혜의 발자취</h1>
+          <div class="gold-divider"><span class="gold-diamond"></span></div>
+          <p class="subtitle-text">2026년 1월 신년 교사 기도회부터 12월 성탄·송년예배까지<br />하나님께서 허락하신 43개의 아름다운 순간을 날짜순으로 돌아봅니다</p>
+          <div class="verse-block">
+            <div class="verse-text">“여호와께서 여기까지 우리를 도우셨다”</div>
+            <div class="verse-ref">사무엘상 7장 12절</div>
+          </div>
+          <div class="cover-actions">
+            <button id="cover-start-btn" class="cover-cta">▶ 슬라이드 쇼 시작 (BGM 함께)</button>
+            <button id="cover-gallery-btn" class="cover-secondary">📅 날짜별 목차 보기 (43장)</button>
+          </div>
+          <div class="cover-stats">
+            <span>총 43장 · 14개 행사</span>
+            <span>·</span>
+            <span>정렬: ${state.sortOrder === "asc" ? "2026년 1월 → 12월 27일" : "2026년 12월 27일 → 1월"}</span>
+            <span>·</span>
+            <span>단축키: Space 재생 · ←→ 이동 · F 전체화면 · B 암전</span>
+          </div>
+        `;
+        document.getElementById("cover-start-btn").onclick = () => {
+          goToSlide(1);
+          startPlayback(true);
+        };
+        document.getElementById("cover-gallery-btn").onclick = openGallery;
+      } else if (slide.type === "chapter") {
+        ceremonyCard.innerHTML = `
+          <div class="service-kicker">${slide.dateLabel}</div>
+          <h2 class="main-title" style="font-size:clamp(2rem,4.6vw,4.8rem);">${slide.chapter}</h2>
+          <div class="gold-divider"><span class="gold-diamond"></span></div>
+          <p class="subtitle-text">총 ${slide.photoCount}장의 기록</p>
+        `;
+      } else if (slide.type === "closing") {
+        ceremonyCard.innerHTML = `
+          <svg class="emblem-svg" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <circle cx="40" cy="40" r="34" stroke="rgba(228,185,107,0.35)" stroke-width="1.2" />
+            <path d="M40 16V62M26 30H54" stroke="#F4D595" stroke-width="2.4" stroke-linecap="round" />
+            <path class="flame-glow" d="M40 8C42.5 12 44 15 40 19C36 15 37.5 12 40 8Z" fill="#F4D595" />
+          </svg>
+          <div class="service-kicker">2026 — 2027 다산로교회</div>
+          <h2 class="main-title" style="font-size:clamp(1.9rem,4.4vw,4.5rem);">2026년의 모든 순간이 감사였습니다</h2>
+          <div class="gold-divider"><span class="gold-diamond"></span></div>
+          <p class="subtitle-text">지나온 한 해를 인도하신 주님께 영광을 올려드리며<br />다가오는 2027년에도 주님과 함께 걷는 다산로교회가 되기를 기도합니다</p>
+          <div class="verse-block">
+            <div class="verse-text">“주의 말씀은 내 발에 등이요 내 길에 빛이니이다”</div>
+            <div class="verse-ref">시편 119편 105절</div>
+          </div>
+          <div class="cover-actions">
+            <button id="closing-replay-btn" class="cover-cta">↺ 처음부터 다시 보기</button>
+            <a href="index.html" class="cover-secondary" style="text-decoration:none;">감사와 소망 슬라이드 쇼 →</a>
+          </div>
+        `;
+        document.getElementById("closing-replay-btn").onclick = () => {
+          goToSlide(1);
+          startPlayback(false);
+        };
+      }
+    }
+
+    function applyPhotoSlide(slide) {
+      const p = slide.photo;
+      const nextLayerKey = state.activeLayer === "a" ? "b" : "a";
+      const inLayer = nextLayerKey === "a" ? layerA : layerB;
+      const outLayer = nextLayerKey === "a" ? layerB : layerA;
+      const inImg = nextLayerKey === "a" ? imgA : imgB;
+      const inAura = nextLayerKey === "a" ? auraA : auraB;
+      const outAura = nextLayerKey === "a" ? auraB : auraA;
+
+      inImg.classList.remove("kb-in", "kb-out", "kb-soft");
+      inImg.style.setProperty("--kb-dur", `${Math.max(state.intervalSec + 1.4, 6)}s`);
+
+      const reveal = () => {
+        inAura.style.backgroundImage = `url("${p.src}")`;
+        inAura.classList.add("visible");
+        outAura.classList.remove("visible");
+
+        // Trigger Ken Burns motion cleanly
+        if (state.kenBurns) {
+          void inImg.offsetWidth;
+          if (p.isCollage) {
+            inImg.classList.add("kb-soft");
+          } else {
+            inImg.classList.add(slide.photoNum % 2 === 0 ? "kb-out" : "kb-in");
+          }
+        }
+
+        inLayer.classList.add("visible");
+        outLayer.classList.remove("visible");
+        state.activeLayer = nextLayerKey;
+      };
+
+      inImg.alt = `${p.dateLabel} ${p.chapter}`;
+      if (inImg.getAttribute("src") === p.src && inImg.complete) {
+        reveal();
+      } else {
+        inImg.onload = reveal;
+        inImg.src = p.src;
+      }
+
+      captionDate.textContent = p.dateLabel;
+      captionStep.textContent = `${slide.photoNum} / ${slide.photoTotal}`;
+      captionTitle.textContent = p.chapter;
+      captionSub.textContent = p.caption;
+      captionBar.classList.add("visible");
+      topBadge.textContent = `${p.dateLabel} · ${p.chapter}`;
+    }
+
+    function updateTimelineHighlight(slide) {
+      timelineRow.querySelectorAll(".month-chip").forEach(chip => {
+        let active = false;
+        if (slide.type === "cover" && chip.dataset.targetType === "cover") active = true;
+        if (slide.type === "closing" && chip.dataset.targetType === "closing") active = true;
+        if (slide.type === "photo" && chip.dataset.month === slide.photo.month) active = true;
+        if (slide.type === "chapter" && chip.dataset.month === slide.month) active = true;
+        chip.classList.toggle("active", active);
+        if (active) chip.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      });
+
+      galleryBody.querySelectorAll(".thumb-card").forEach(card => {
+        const isCurr = slide.type === "photo" && Number(card.dataset.photoIndex) === slide.photo.index;
+        card.classList.toggle("current", isCurr);
+      });
+    }
+
+    function goToSlide(index) {
+      const len = state.slides.length;
+      state.currentSlide = ((index % len) + len) % len;
+      const slide = state.slides[state.currentSlide];
+
+      if (slide.type === "photo") {
+        ceremonyStage.classList.remove("active");
+        photoStage.classList.add("active");
+        photoAuraWrap.classList.add("active");
+        applyPhotoSlide(slide);
+        slideCounter.textContent = `${slide.photoNum} / ${slide.photoTotal}`;
+      } else {
+        photoStage.classList.remove("active");
+        photoAuraWrap.classList.remove("active");
+        captionBar.classList.remove("visible");
+        renderCeremony(slide);
+        ceremonyStage.classList.add("active");
+        if (slide.type === "cover") {
+          topBadge.textContent = "2026 교회 앨범";
+          slideCounter.textContent = "표지";
+        } else if (slide.type === "chapter") {
+          topBadge.textContent = slide.dateLabel;
+          slideCounter.textContent = slide.month;
+        } else {
+          topBadge.textContent = "2026 — 2027 다산로교회";
+          slideCounter.textContent = "엔딩";
+        }
+      }
+
+      updateTimelineHighlight(slide);
+      preloadAround(state.currentSlide);
+      resetProgressTimer();
+    }
+
+    function getSlideDurationMs(slide) {
+      if (slide.type === "chapter") return 3600;
+      if (slide.type === "cover") return Math.max(state.intervalSec * 1000, 6000);
+      if (slide.type === "closing") return Math.max(state.intervalSec * 1000, 8000);
+      // Give collages slightly more breathing room if user chose fast interval
+      return state.intervalSec * 1000;
+    }
+
+    function resetProgressTimer() {
+      if (state.rafId) cancelAnimationFrame(state.rafId);
+      progressFill.style.width = "0%";
+      if (!state.isPlaying) return;
+
+      const slide = state.slides[state.currentSlide];
+      const dur = getSlideDurationMs(slide);
+      state.timerStart = performance.now();
+
+      const tick = (now) => {
+        if (!state.isPlaying) return;
+        const elapsed = now - state.timerStart;
+        const pct = Math.min(100, (elapsed / dur) * 100);
+        progressFill.style.width = `${pct}%`;
+        if (elapsed >= dur) {
+          goToSlide(state.currentSlide + 1);
+          return;
+        }
+        state.rafId = requestAnimationFrame(tick);
+      };
+      state.rafId = requestAnimationFrame(tick);
+    }
+
+    function startPlayback(triggerBgm = true) {
+      state.isPlaying = true;
+      document.body.classList.remove("kb-paused");
+      btnPlay.textContent = "⏸ 일시정지";
+      if (triggerBgm && bgmSync.checked && bgmAudio.paused) {
+        playBgmSmooth();
+      }
+      resetProgressTimer();
+      scheduleAutoHideDock();
+    }
+
+    function pausePlayback() {
+      state.isPlaying = false;
+      document.body.classList.add("kb-paused");
+      btnPlay.textContent = "▶ 재생";
+      if (state.rafId) cancelAnimationFrame(state.rafId);
+      clearTimeout(state.hideDockTimer);
+    }
+
+    function togglePlayback() {
+      if (state.isPlaying) {
+        pausePlayback();
+        showToast("슬라이드 일시정지");
+      } else {
+        if (state.currentSlide === 0) goToSlide(1);
+        startPlayback(true);
+        showToast("자동 재생 시작");
+      }
+    }
+
+    // BGM Controls
+    bgmAudio.volume = 0.55;
+    let bgmPendingUnlock = false;
+    function unlockBgmOnGesture() {
+      if (!bgmPendingUnlock) return;
+      bgmPendingUnlock = false;
+      window.removeEventListener("pointerdown", unlockBgmOnGesture);
+      window.removeEventListener("keydown", unlockBgmOnGesture);
+      if (state.isPlaying && bgmSync.checked && bgmAudio.paused) {
+        playBgmSmooth();
+      }
+    }
+
+    function playBgmSmooth() {
+      const targetVol = parseFloat(bgmVolume.value);
+      bgmAudio.volume = 0.05;
+      bgmAudio.play().then(() => {
+        bgmPendingUnlock = false;
+        btnBgmToggle.textContent = "⏸ 음악 정지";
+        btnBgm.classList.add("active-toggle");
+        let v = 0.05;
+        const step = setInterval(() => {
+          v = Math.min(targetVol, v + 0.04);
+          bgmAudio.volume = v;
+          if (v >= targetVol || bgmAudio.paused) clearInterval(step);
+        }, 80);
+      }).catch(() => {
+        // Browser autoplay policy blocked initial audio; resume seamlessly on first interaction
+        if (!bgmPendingUnlock) {
+          bgmPendingUnlock = true;
+          window.addEventListener("pointerdown", unlockBgmOnGesture, { once: true });
+          window.addEventListener("keydown", unlockBgmOnGesture, { once: true });
+        }
+      });
+    }
+
+    function toggleBgm() {
+      bgmPendingUnlock = false;
+      if (bgmAudio.paused) {
+        playBgmSmooth();
+      } else {
+        bgmAudio.pause();
+        btnBgmToggle.textContent = "▶ 음악 재생";
+        btnBgm.classList.remove("active-toggle");
+      }
+    }
+
+    // Dock Auto-Hide
+    function scheduleAutoHideDock() {
+      clearTimeout(state.hideDockTimer);
+      if (!state.isPlaying || state.manualDockHidden) return;
+      state.hideDockTimer = setTimeout(() => {
+        if (state.isPlaying && !bgmPopover.classList.contains("open") && !galleryBackdrop.classList.contains("open")) {
+          document.body.classList.add("dock-hidden");
+        }
+      }, 3600);
+    }
+
+    function revealDockTemporarily() {
+      if (state.manualDockHidden) return;
+      document.body.classList.remove("dock-hidden");
+      scheduleAutoHideDock();
+    }
+
+    document.addEventListener("mousemove", revealDockTemporarily, { passive: true });
+    document.addEventListener("touchstart", revealDockTemporarily, { passive: true });
+
+    // Gallery Modal
+    function openGallery() {
+      galleryBackdrop.classList.add("open");
+      bgmPopover.classList.remove("open");
+      document.body.classList.remove("dock-hidden");
+    }
+
+    function closeGallery() {
+      galleryBackdrop.classList.remove("open");
+      scheduleAutoHideDock();
+    }
+
+    // Event Bindings
+    btnPlay.onclick = togglePlayback;
+    btnPrev.onclick = () => goToSlide(state.currentSlide - 1);
+    btnNext.onclick = () => goToSlide(state.currentSlide + 1);
+    document.getElementById("zone-prev").onclick = () => goToSlide(state.currentSlide - 1);
+    document.getElementById("zone-next").onclick = () => goToSlide(state.currentSlide + 1);
+
+    speedSelect.onchange = () => {
+      state.intervalSec = Number(speedSelect.value);
+      resetProgressTimer();
+      showToast(`전환 간격: ${state.intervalSec}초`);
+    };
+
+    function toggleSortOrder() {
+      const currSlide = state.slides[state.currentSlide];
+      const currPhotoIdx = currSlide && currSlide.type === "photo" ? currSlide.photo.index : null;
+      state.sortOrder = state.sortOrder === "asc" ? "desc" : "asc";
+      const label = state.sortOrder === "asc" ? "1월→12월" : "12월→1월";
+      btnSort.innerHTML = `📅 <span class="hide-sm">${label}</span>`;
+      btnGallerySort.textContent = `정렬: ${state.sortOrder === "asc" ? "1월 → 12월" : "12월 → 1월"}`;
+      buildSlides();
+      if (currPhotoIdx !== null) {
+        const idx = state.slides.findIndex(s => s.type === "photo" && s.photo.index === currPhotoIdx);
+        goToSlide(idx >= 0 ? idx : 0);
+      } else {
+        goToSlide(0);
+      }
+      showToast(state.sortOrder === "asc" ? "날짜 오름차순 (1월 → 12월)" : "날짜 최신순 (12월 → 1월)");
+    }
+
+    btnSort.onclick = toggleSortOrder;
+    btnGallerySort.onclick = toggleSortOrder;
+
+    btnChapter.onclick = () => {
+      const currSlide = state.slides[state.currentSlide];
+      const currPhotoIdx = currSlide && currSlide.type === "photo" ? currSlide.photo.index : null;
+      state.includeChapters = !state.includeChapters;
+      btnChapter.classList.toggle("active-toggle", state.includeChapters);
+      buildSlides();
+      if (currPhotoIdx !== null) {
+        const idx = state.slides.findIndex(s => s.type === "photo" && s.photo.index === currPhotoIdx);
+        goToSlide(idx >= 0 ? idx : 0);
+      } else {
+        goToSlide(0);
+      }
+      showToast(state.includeChapters ? "행사별 챕터 표지 ON" : "행사별 챕터 표지 OFF");
+    };
+
+    btnKenBurns.onclick = () => {
+      state.kenBurns = !state.kenBurns;
+      btnKenBurns.classList.toggle("active-toggle", state.kenBurns);
+      btnKenBurns.textContent = state.kenBurns ? "모션 ON" : "모션 OFF";
+      showToast(state.kenBurns ? "부드러운 줌 모션 ON" : "정지 프레임 모드");
+    };
+
+    btnCaption.onclick = () => {
+      state.showCaptions = !state.showCaptions;
+      document.body.classList.toggle("captions-hidden", !state.showCaptions);
+      btnCaption.classList.toggle("active-toggle", state.showCaptions);
+      btnCaption.textContent = state.showCaptions ? "자막 ON" : "자막 OFF";
+      showToast(state.showCaptions ? "날짜·행사 자막 표시" : "사진만 전체 표시");
+    };
+
+    btnBgm.onclick = () => {
+      bgmPopover.classList.toggle("open");
+    };
+    btnCloseBgm.onclick = () => bgmPopover.classList.remove("open");
+    btnBgmToggle.onclick = toggleBgm;
+    bgmVolume.oninput = () => {
+      const v = parseFloat(bgmVolume.value);
+      bgmAudio.volume = v;
+      bgmVolLabel.textContent = `${Math.round(v * 100)}%`;
+    };
+    bgmFileInput.onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      bgmAudio.src = url;
+      bgmTrackName.textContent = file.name;
+      playBgmSmooth();
+      showToast(`배경음악 변경: ${file.name}`);
+    };
+
+    btnGallery.onclick = openGallery;
+    btnCloseGallery.onclick = closeGallery;
+    galleryBackdrop.onclick = (e) => {
+      if (e.target === galleryBackdrop) closeGallery();
+    };
+
+    btnBlackout.onclick = () => blackoutScreen.classList.toggle("active");
+    blackoutScreen.onclick = () => blackoutScreen.classList.remove("active");
+
+    btnHide.onclick = () => {
+      state.manualDockHidden = true;
+      document.body.classList.add("dock-hidden");
+      bgmPopover.classList.remove("open");
+      showToast("컨트롤 숨김 (H 키로 복귀)");
+    };
+
+    btnRevealDock.onclick = () => {
+      state.manualDockHidden = false;
+      document.body.classList.remove("dock-hidden");
+      scheduleAutoHideDock();
+    };
+
+    btnFullscreen.onclick = () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    };
+
+    // Keyboard Shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA") return;
+      const key = e.key.toLowerCase();
+
+      if (key === "escape") {
+        if (galleryBackdrop.classList.contains("open")) closeGallery();
+        else if (blackoutScreen.classList.contains("active")) blackoutScreen.classList.remove("active");
+        else if (bgmPopover.classList.contains("open")) bgmPopover.classList.remove("open");
+        return;
+      }
+
+      if (galleryBackdrop.classList.contains("open")) return;
+
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        goToSlide(state.currentSlide + 1);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        goToSlide(state.currentSlide - 1);
+      } else if (e.code === "Space") {
+        e.preventDefault();
+        togglePlayback();
+      } else if (key === "f") {
+        btnFullscreen.click();
+      } else if (key === "b") {
+        blackoutScreen.classList.toggle("active");
+      } else if (key === "h") {
+        if (document.body.classList.contains("dock-hidden")) {
+          state.manualDockHidden = false;
+          document.body.classList.remove("dock-hidden");
+        } else {
+          state.manualDockHidden = true;
+          document.body.classList.add("dock-hidden");
+        }
+      } else if (key === "g") {
+        openGallery();
+      } else if (key === "c") {
+        btnCaption.click();
+      } else if (key === "k") {
+        btnKenBurns.click();
+      }
+    });
+
+    // Touch Swipe Support
+    let touchStartX = 0;
+    document.addEventListener("touchstart", (e) => {
+      if (galleryBackdrop.classList.contains("open")) return;
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    document.addEventListener("touchend", (e) => {
+      if (galleryBackdrop.classList.contains("open")) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 54) {
+        goToSlide(state.currentSlide + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+
+    // Ambient Starry Night Sky Canvas
+    (function initStarfield() {
+      const canvas = document.getElementById("night-sky");
+      const ctx = canvas.getContext("2d");
+      let stars = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const count = Math.min(110, Math.floor((canvas.width * canvas.height) / 16000));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.45 + 0.35,
+          a: Math.random() * 0.55 + 0.15,
+          speed: Math.random() * 0.008 + 0.003,
+          phase: Math.random() * Math.PI * 2,
+          warm: Math.random() > 0.6
+        }));
+      }
+
+      function draw(t) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const s of stars) {
+          const alpha = s.a * (0.55 + 0.45 * Math.sin(t * 0.001 * s.speed * 180 + s.phase));
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.warm
+            ? `rgba(244, 213, 149, ${alpha.toFixed(3)})`
+            : `rgba(235, 240, 255, ${(alpha * 0.85).toFixed(3)})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      window.addEventListener("resize", resize);
+      requestAnimationFrame(draw);
+    })();
+
+    // Initialize & auto-start immediately
+    buildSlides();
+    goToSlide(0);
+    startPlayback(true);
+  </script>
+</body>
+</html>
