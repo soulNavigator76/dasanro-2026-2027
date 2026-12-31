@@ -120,18 +120,18 @@
       align-items: center;
       justify-content: space-between;
       pointer-events: none;
-      font-size: clamp(12px, 1.05vw, 14px);
-      letter-spacing: 0.16em;
-      color: rgba(228, 185, 107, 0.65);
-      font-weight: 400;
+      font-size: clamp(13px, 1.25vw, 20px);
+      letter-spacing: 0.14em;
+      color: rgba(244, 213, 149, 0.78);
+      font-weight: 600;
     }
 
     .top-watermark .church-label {
-      color: rgba(248, 243, 232, 0.62);
+      color: rgba(255, 253, 247, 0.78);
       letter-spacing: 0.14em;
     }
 
-    /* Main Stage */
+    /* Main Stage — Full 100-inch Sanctuary Screen Utilization */
     #stage {
       position: fixed;
       inset: 0;
@@ -139,12 +139,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: clamp(56px, 8vh, 104px) clamp(28px, 6vw, 108px) clamp(68px, 10vh, 114px);
+      padding: clamp(44px, 6.2vh, 72px) clamp(20px, 3vw, 52px) clamp(44px, 6.2vh, 74px);
     }
 
     .slide-shell {
+      --fit: 1;
       width: 100%;
-      max-width: 1280px;
+      max-width: 1800px;
       min-height: 0;
       display: flex;
       flex-direction: column;
@@ -152,7 +153,7 @@
       justify-content: center;
       opacity: 0;
       transform: translateY(14px);
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .slide-shell.visible {
@@ -163,31 +164,31 @@
     .slide-shell.leaving {
       opacity: 0;
       transform: translateY(-10px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
+      transition: opacity 0.5s ease, transform 0.5s ease;
     }
 
     /* Cover & Closing Slides */
     .ceremony-slide {
       text-align: center;
-      max-width: 900px;
+      max-width: 1520px;
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: clamp(16px, 2.5vh, 28px);
+      gap: clamp(14px, 2.4vh, 28px);
     }
 
     .emblem-wrap {
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
     .emblem-svg {
-      width: clamp(52px, 5.5vw, 76px);
-      height: clamp(52px, 5.5vw, 76px);
-      filter: drop-shadow(0 0 18px rgba(228, 185, 107, 0.35));
+      width: clamp(56px, 5.8vw, 88px);
+      height: clamp(56px, 5.8vw, 88px);
+      filter: drop-shadow(0 0 22px rgba(228, 185, 107, 0.42));
     }
 
     .flame-glow {
@@ -202,20 +203,21 @@
     }
 
     .service-kicker {
-      font-size: clamp(12px, 1.2vw, 16px);
-      letter-spacing: 0.3em;
-      color: var(--gold);
-      font-weight: 500;
+      font-size: calc(clamp(1.05rem, 1.85vw, 2.1rem) * var(--scale) * var(--fit));
+      letter-spacing: 0.24em;
+      color: var(--gold-bright);
+      font-weight: 700;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
     }
 
     .main-title {
-      font-family: var(--font-serif);
-      font-size: calc(clamp(2.2rem, 5.2vw, 4.5rem) * var(--scale));
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      line-height: 1.3;
-      color: var(--ivory);
-      text-shadow: 0 4px 32px rgba(0, 0, 0, 0.45), 0 0 40px rgba(228, 185, 107, 0.12);
+      font-family: var(--font-sans);
+      font-size: calc(clamp(2.6rem, 6.4vw, 7.2rem) * var(--scale) * var(--fit));
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      line-height: 1.24;
+      color: #FFFDF8;
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.72), 0 0 40px rgba(228, 185, 107, 0.16);
       word-break: keep-all;
       text-wrap: balance;
     }
@@ -224,59 +226,63 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      width: min(320px, 64vw);
+      gap: 16px;
+      width: min(440px, 68vw);
     }
 
     .gold-divider::before,
     .gold-divider::after {
       content: "";
       flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(228, 185, 107, 0.55), transparent);
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, rgba(244, 213, 149, 0.75), transparent);
     }
 
     .gold-diamond {
-      width: 6px;
-      height: 6px;
-      background: var(--gold);
+      width: 8px;
+      height: 8px;
+      background: var(--gold-bright);
       transform: rotate(45deg);
-      box-shadow: 0 0 10px rgba(228, 185, 107, 0.7);
+      box-shadow: 0 0 12px rgba(228, 185, 107, 0.8);
       flex-shrink: 0;
     }
 
     .service-subtitle {
-      font-family: var(--font-serif);
-      font-size: calc(clamp(1.02rem, 1.75vw, 1.48rem) * var(--scale));
-      line-height: 1.85;
-      color: var(--ivory-soft);
-      font-weight: 400;
+      font-family: var(--font-sans);
+      font-size: calc(clamp(1.35rem, 2.55vw, 2.95rem) * var(--scale) * var(--fit));
+      line-height: 1.58;
+      color: #F7F1E3;
+      font-weight: 600;
       word-break: keep-all;
       text-wrap: balance;
-      max-width: 720px;
+      max-width: 1320px;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.65);
     }
 
     .scripture-block {
-      margin-top: clamp(10px, 2vh, 24px);
-      padding-top: clamp(14px, 2.2vh, 24px);
-      border-top: 1px solid rgba(228, 185, 107, 0.16);
-      max-width: 680px;
+      margin-top: clamp(8px, 1.8vh, 22px);
+      padding-top: clamp(12px, 2vh, 22px);
+      border-top: 1px solid rgba(228, 185, 107, 0.28);
+      max-width: 1320px;
     }
 
     .scripture-text {
-      font-family: var(--font-serif);
-      font-size: calc(clamp(0.92rem, 1.25vw, 1.15rem) * var(--scale));
-      line-height: 1.8;
-      color: rgba(248, 243, 232, 0.82);
+      font-family: var(--font-sans);
+      font-size: calc(clamp(1.18rem, 2.15vw, 2.45rem) * var(--scale) * var(--fit));
+      line-height: 1.55;
+      color: #FFFDF8;
+      font-weight: 600;
       word-break: keep-all;
       text-wrap: balance;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
     }
 
     .scripture-ref {
-      margin-top: 8px;
-      font-size: clamp(12px, 1vw, 14px);
-      letter-spacing: 0.14em;
-      color: var(--gold);
+      margin-top: 10px;
+      font-size: calc(clamp(0.95rem, 1.5vw, 1.7rem) * var(--scale) * var(--fit));
+      letter-spacing: 0.12em;
+      color: var(--gold-bright);
+      font-weight: 700;
     }
 
     /* Member Paired Slide (Gratitude -> Connect -> Hope) */
@@ -285,14 +291,14 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: clamp(20px, 3.6vh, 42px);
+      gap: clamp(14px, 2.4vh, 28px);
     }
 
     .member-header {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 4px;
       text-align: center;
       opacity: 0;
       transform: translateY(10px);
@@ -305,48 +311,52 @@
     }
 
     .member-order {
-      font-size: 12px;
-      letter-spacing: 0.24em;
-      color: rgba(228, 185, 107, 0.8);
+      font-size: calc(clamp(0.85rem, 1.25vw, 1.45rem) * var(--scale) * var(--fit));
+      letter-spacing: 0.2em;
+      color: var(--gold-bright);
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
     }
 
     .member-identity {
       display: flex;
       align-items: baseline;
       justify-content: center;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .member-name {
-      font-family: var(--font-serif);
-      font-size: calc(clamp(1.45rem, 2.5vw, 2.25rem) * var(--scale));
-      font-weight: 700;
-      color: var(--ivory);
-      letter-spacing: 0.05em;
+      font-family: var(--font-sans);
+      font-size: calc(clamp(2.1rem, 3.85vw, 4.4rem) * var(--scale) * var(--fit));
+      font-weight: 800;
+      color: #FFFDF8;
+      letter-spacing: 0.08em;
+      line-height: 1.18;
+      text-shadow: 0 3px 20px rgba(0, 0, 0, 0.78);
     }
 
     .member-group {
-      font-size: calc(clamp(0.88rem, 1.15vw, 1.05rem) * var(--scale));
+      font-size: calc(clamp(1.05rem, 1.5vw, 1.7rem) * var(--scale) * var(--fit));
       color: var(--gold-bright);
-      opacity: 0.82;
+      font-weight: 600;
       letter-spacing: 0.08em;
     }
 
-    /* Connected Two-Column Grid */
+    /* Connected Two-Column Grid — Maximized Width */
     .connect-grid {
       width: 100%;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: stretch;
-      gap: clamp(20px, 3.4vw, 48px);
+      gap: clamp(14px, 1.9vw, 30px);
     }
 
-    /* Single-Pane Layout (when only Prayer/Hope or only Gratitude is provided) */
+    /* Single-Pane Layout */
     .single-pane-wrap {
       width: 100%;
-      max-width: 880px;
+      max-width: 1620px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -357,23 +367,23 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: clamp(24px, 3.2vw, 44px) clamp(24px, 3.2vw, 44px);
-      background: linear-gradient(160deg, rgba(255, 248, 232, 0.042) 0%, rgba(255, 248, 232, 0.014) 100%);
-      border: 1px solid rgba(228, 185, 107, 0.14);
-      border-radius: 6px;
-      box-shadow: 0 24px 60px rgba(3, 7, 15, 0.35), inset 0 1px 0 rgba(255, 248, 232, 0.06);
-      min-height: clamp(210px, 32vh, 360px);
+      padding: clamp(20px, 2.8vh, 38px) clamp(22px, 2.6vw, 44px);
+      background: linear-gradient(160deg, rgba(8, 15, 31, 0.84) 0%, rgba(11, 19, 38, 0.74) 100%);
+      border: 1.5px solid rgba(228, 185, 107, 0.28);
+      border-radius: 10px;
+      box-shadow: 0 24px 60px rgba(2, 5, 12, 0.55), inset 0 1px 0 rgba(255, 248, 232, 0.08);
+      min-height: clamp(220px, 46vh, 520px);
       width: 100%;
     }
 
     .story-pane.single-centered {
-      padding: clamp(28px, 4vw, 52px) clamp(28px, 4.4vw, 58px);
-      background: linear-gradient(160deg, rgba(228, 185, 107, 0.075) 0%, rgba(255, 248, 232, 0.018) 100%);
-      border-color: rgba(228, 185, 107, 0.25);
-      min-height: clamp(220px, 34vh, 360px);
+      padding: clamp(24px, 3.4vh, 46px) clamp(26px, 3.6vw, 60px);
+      background: linear-gradient(160deg, rgba(16, 24, 44, 0.88) 0%, rgba(10, 17, 34, 0.78) 100%);
+      border-color: rgba(244, 213, 149, 0.42);
+      min-height: clamp(240px, 46vh, 520px);
       opacity: 0;
       transform: translateY(14px);
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
     }
 
     .story-pane.single-centered.short-prayer {
@@ -383,27 +393,27 @@
 
     .story-pane.single-centered.short-prayer .pane-head {
       justify-content: center;
-      width: min(320px, 75%);
+      width: min(420px, 78%);
     }
 
     .story-pane.single-centered.short-prayer .pane-rule-left {
       flex: 1;
-      height: 1px;
-      background: linear-gradient(270deg, rgba(228, 185, 107, 0.42), transparent);
+      height: 1.5px;
+      background: linear-gradient(270deg, rgba(244, 213, 149, 0.65), transparent);
     }
 
     .story-pane.gratitude {
       opacity: 0;
       transform: translateY(14px);
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.16s, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
     }
 
     .story-pane.hope {
-      background: linear-gradient(160deg, rgba(228, 185, 107, 0.075) 0%, rgba(255, 248, 232, 0.018) 100%);
-      border-color: rgba(228, 185, 107, 0.24);
+      background: linear-gradient(160deg, rgba(19, 27, 46, 0.88) 0%, rgba(11, 18, 35, 0.78) 100%);
+      border-color: rgba(244, 213, 149, 0.4);
       opacity: 0;
       transform: translateY(14px);
-      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.52s, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.52s;
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.44s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.44s;
     }
 
     .slide-shell.visible .story-pane.gratitude,
@@ -416,64 +426,90 @@
     .pane-head {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       margin-bottom: clamp(14px, 2.2vh, 26px);
     }
 
     .pane-year {
-      font-size: clamp(12px, 1vw, 13px);
-      letter-spacing: 0.22em;
-      color: var(--gold);
-      font-weight: 600;
+      font-size: calc(clamp(1.15rem, 1.85vw, 2.15rem) * var(--scale) * var(--fit));
+      letter-spacing: 0.12em;
+      color: var(--gold-bright);
+      font-weight: 800;
     }
 
     .pane-title {
-      font-family: var(--font-serif);
-      font-size: clamp(14px, 1.2vw, 17px);
-      letter-spacing: 0.16em;
-      color: var(--ivory-soft);
-      font-weight: 600;
+      font-family: var(--font-sans);
+      font-size: calc(clamp(1.2rem, 1.95vw, 2.25rem) * var(--scale) * var(--fit));
+      letter-spacing: 0.12em;
+      color: #FFFDF8;
+      font-weight: 800;
     }
 
     .pane-rule {
       flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, rgba(228, 185, 107, 0.38), transparent);
+      height: 1.5px;
+      background: linear-gradient(90deg, rgba(244, 213, 149, 0.65), transparent);
     }
 
-    /* Natural Korean Editorial Typography & Paragraph Flow */
+    /* High-Legibility 20m Sanctuary Projection Typography */
     .story-quote {
-      font-family: var(--font-serif);
-      font-size: calc(clamp(1.1rem, 1.82vw, 1.56rem) * var(--scale));
-      line-height: 1.88;
-      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: calc(clamp(1.42rem, 2.55vw, 3.05rem) * var(--scale) * var(--fit));
+      font-weight: 600;
+      line-height: 1.54;
+      color: #FFFDF8;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.72);
       word-break: keep-all;
       overflow-wrap: break-word;
       text-wrap: pretty;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
       display: flex;
       flex-direction: column;
-      gap: 0.72em;
+      gap: 0.52em;
     }
 
+    /* Two-column short quotes (e.g. <= 58 chars) */
+    .story-quote.short-two {
+      font-size: calc(clamp(1.62rem, 2.95vw, 3.5rem) * var(--scale) * var(--fit));
+      line-height: 1.52;
+      text-wrap: balance;
+    }
+
+    /* Single-pane short quotes (e.g. 김병복, 박상훈, 김성옥) */
     .story-quote.short-text {
-      font-size: calc(clamp(1.28rem, 2.18vw, 1.88rem) * var(--scale));
-      line-height: 1.8;
+      font-size: calc(clamp(1.85rem, 3.65vw, 4.3rem) * var(--scale) * var(--fit));
+      line-height: 1.52;
       text-wrap: balance;
     }
 
-    .story-quote.balanced-text {
-      text-wrap: balance;
+    /* Single-pane normal (e.g. 김양임) */
+    .story-pane.single-centered .story-quote.normal-single {
+      font-size: calc(clamp(1.62rem, 3.0vw, 3.55rem) * var(--scale) * var(--fit));
+      line-height: 1.52;
     }
 
+    /* Single-pane medium (e.g. 양서인) */
+    .story-pane.single-centered .story-quote.medium-text {
+      font-size: calc(clamp(1.38rem, 2.48vw, 2.9rem) * var(--scale) * var(--fit));
+      line-height: 1.5;
+    }
+
+    /* Single-pane long (e.g. 김경해) */
+    .story-pane.single-centered .story-quote.long-text {
+      font-size: calc(clamp(1.24rem, 2.18vw, 2.55rem) * var(--scale) * var(--fit));
+      line-height: 1.46;
+    }
+
+    /* Two-column medium (106~155 chars) */
     .story-quote.medium-text {
-      font-size: calc(clamp(1.02rem, 1.52vw, 1.34rem) * var(--scale));
-      line-height: 1.84;
+      font-size: calc(clamp(1.24rem, 2.18vw, 2.55rem) * var(--scale) * var(--fit));
+      line-height: 1.5;
     }
 
+    /* Two-column long (>155 chars, e.g. 백응섭) */
     .story-quote.long-text {
-      font-size: calc(clamp(0.94rem, 1.26vw, 1.14rem) * var(--scale));
-      line-height: 1.78;
+      font-size: calc(clamp(1.12rem, 1.88vw, 2.2rem) * var(--scale) * var(--fit));
+      line-height: 1.46;
     }
 
     .quote-para {
@@ -486,24 +522,23 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.72em;
+      gap: 0.48em;
     }
 
     .prayer-item {
       display: grid;
       grid-template-columns: auto 1fr;
-      gap: 0.55em;
+      gap: 0.45em;
       align-items: baseline;
     }
 
     .prayer-num {
-      color: var(--gold);
+      color: var(--gold-bright);
       font-family: var(--font-sans);
-      font-weight: 600;
-      font-size: 0.84em;
+      font-weight: 800;
+      font-size: 0.92em;
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.02em;
-      padding-top: 0.1em;
     }
 
     .prayer-body {
@@ -512,16 +547,17 @@
       text-wrap: pretty;
     }
 
-    /* Center Connecting Thread ("잇다") */
+    /* Center Connecting Thread ("잇다") — Compact so cards stay wide */
     .connector-bridge {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
+      padding: 0 2px;
       opacity: 0;
       transform: scaleY(0.75);
-      transition: opacity 0.85s ease 0.36s, transform 0.85s ease 0.36s;
+      transition: opacity 0.85s ease 0.32s, transform 0.85s ease 0.32s;
     }
 
     .slide-shell.visible .connector-bridge {
@@ -530,33 +566,34 @@
     }
 
     .connector-line {
-      width: 1px;
+      width: 1.5px;
       flex: 1;
-      min-height: 44px;
-      background: linear-gradient(180deg, transparent, rgba(228, 185, 107, 0.55), transparent);
+      min-height: 36px;
+      background: linear-gradient(180deg, transparent, rgba(244, 213, 149, 0.7), transparent);
     }
 
     .connector-node {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      color: var(--gold);
-      font-family: var(--font-serif);
-      font-size: 13px;
-      letter-spacing: 0.1em;
+      gap: 5px;
+      color: var(--gold-bright);
+      font-family: var(--font-sans);
+      font-size: clamp(13px, 1.1vw, 17px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
     }
 
     .connector-star {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       display: flex;
       align-items: center;
       justify-content: center;
       border-radius: 50%;
-      border: 1px solid rgba(228, 185, 107, 0.42);
-      background: rgba(228, 185, 107, 0.08);
-      box-shadow: 0 0 22px rgba(228, 185, 107, 0.25);
+      border: 1.5px solid rgba(244, 213, 149, 0.55);
+      background: rgba(228, 185, 107, 0.14);
+      box-shadow: 0 0 22px rgba(228, 185, 107, 0.32);
     }
 
     /* Auto-play Progress Hairline */
@@ -1579,7 +1616,7 @@
   <!-- Embedded Presentation Data -->
   <script id="embedded-data" type="application/json">
 {
-  "exportId": "dasanro-2026-2027-v6",
+  "exportId": "dasanro-2026-2027-v7",
   "settings": {
     "title": "감사와 소망을 잇다",
     "kicker": "2026 — 2027 송구영신 예배",
@@ -1879,14 +1916,14 @@
       function getTextSizeClass(text, isSinglePane) {
         const len = (text || "").trim().length;
         if (isSinglePane) {
-          if (len <= 72) return "short-text";
-          if (len > 195) return "long-text";
-          if (len > 120) return "medium-text";
-          return "";
+          if (len <= 76) return "short-text";
+          if (len > 205) return "long-text";
+          if (len > 130) return "medium-text";
+          return "normal-single";
         }
-        if (len <= 56) return "balanced-text";
-        if (len > 140) return "long-text";
-        if (len > 90) return "medium-text";
+        if (len <= 58) return "short-two";
+        if (len > 155) return "long-text";
+        if (len > 105) return "medium-text";
         return "";
       }
 
@@ -1964,17 +2001,17 @@
             <article class="ceremony-slide">
               ${renderCandleEmblem()}
               <div class="service-kicker">${escapeHtml(s.yearTo)} 새해 축복</div>
-              <h1 class="main-title" style="font-size:calc(clamp(1.55rem, 3vw, 2.55rem) * var(--scale)); line-height:1.55;">
+              <h1 class="main-title" style="font-size:calc(clamp(1.85rem, 3.85vw, 4.4rem) * var(--scale) * var(--fit)); line-height:1.45;">
                 ${escapeHtml(s.closingTitle).replace(/\n/g, "<br/>")}
               </h1>
               <div class="gold-divider"><span class="gold-diamond"></span></div>
               ${s.closingVerse ? `
                 <div class="scripture-block" style="border-top:none; margin-top:4px; padding-top:4px;">
-                  <p class="scripture-text" style="font-size:calc(clamp(1rem, 1.45vw, 1.3rem) * var(--scale));">“${escapeHtml(s.closingVerse)}”</p>
+                  <p class="scripture-text" style="font-size:calc(clamp(1.3rem, 2.35vw, 2.7rem) * var(--scale) * var(--fit));">“${escapeHtml(s.closingVerse)}”</p>
                   ${s.closingRef ? `<div class="scripture-ref">${escapeHtml(s.closingRef)}</div>` : ""}
                 </div>
               ` : ""}
-              ${s.churchName ? `<div style="margin-top:10px; font-size:14px; letter-spacing:0.22em; color:var(--ivory-soft);">${escapeHtml(s.churchName)}</div>` : ""}
+              ${s.churchName ? `<div style="margin-top:8px; font-size:calc(clamp(1.1rem, 1.7vw, 1.95rem) * var(--scale) * var(--fit)); font-weight:700; letter-spacing:0.2em; color:#FFFDF8;">${escapeHtml(s.churchName)}</div>` : ""}
             </article>
           `;
         }
@@ -2002,7 +2039,7 @@
           const year = isHopeOnly ? s.yearTo : s.yearFrom;
           const label = isHopeOnly ? "소망" : "감사";
           const sizeClass = getTextSizeClass(text, true);
-          const isShort = (text || "").trim().length <= 72 && !/^\s*1[.)]/m.test(text || "");
+          const isShort = (text || "").trim().length <= 76 && !/^\s*1[.)]/m.test(text || "");
 
           return `
             <article class="member-slide">
@@ -2097,6 +2134,27 @@
         });
       }
 
+      function fitSlideToViewport() {
+        if (window.innerWidth <= 820) {
+          slideShell.style.setProperty("--fit", "1");
+          return;
+        }
+        let fit = 1;
+        slideShell.style.setProperty("--fit", "1");
+        const style = getComputedStyle(stage);
+        const padY = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+        const maxH = stage.clientHeight - padY - 8;
+        if (maxH <= 0) return;
+        while (slideShell.scrollHeight > maxH && fit > 0.62) {
+          fit = Number((fit - 0.04).toFixed(2));
+          slideShell.style.setProperty("--fit", String(fit));
+        }
+      }
+
+      window.addEventListener("resize", () => {
+        fitSlideToViewport();
+      });
+
       function renderSlide(index, instant = false) {
         const slides = getSlides();
         if (slides.length === 0) return;
@@ -2110,7 +2168,9 @@
         const swap = () => {
           slideShell.classList.remove("leaving", "visible");
           slideShell.innerHTML = buildSlideMarkup(slide);
+          fitSlideToViewport();
           requestAnimationFrame(() => {
+            fitSlideToViewport();
             requestAnimationFrame(() => {
               slideShell.classList.add("visible");
             });
