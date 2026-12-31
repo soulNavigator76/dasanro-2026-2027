@@ -1,0 +1,3068 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>감사와 소망을 잇다 — 다산로교회 송구영신 예배 슬라이드 쇼</title>
+  <meta name="description" content="다산로교회 송구영신 예배 성도들의 감사와 소망을 잇는 풀스크린 예배 슬라이드 쇼" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-deep: #070C17;
+      --bg-mid: #0D1628;
+      --bg-horizon: #162138;
+      --ivory: #F8F3E8;
+      --ivory-soft: #DFD7C6;
+      --muted: #9E9685;
+      --gold: #E4B96B;
+      --gold-bright: #F4D595;
+      --gold-dim: rgba(228, 185, 107, 0.28);
+      --gold-faint: rgba(228, 185, 107, 0.12);
+      --panel-bg: rgba(11, 18, 34, 0.86);
+      --panel-border: rgba(228, 185, 107, 0.2);
+      --font-serif: "Nanum Myeongjo", "Noto Serif KR", "AppleMyungjo", "Batang", "HCR Batang", Georgia, serif;
+      --font-sans: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      --scale: 1;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-deep);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+    }
+
+    /* Ambient Layered Night Sky & Candlelight Backdrop */
+    .stage-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 72% 48% at 50% 106%, rgba(214, 152, 62, 0.22) 0%, rgba(164, 103, 38, 0.08) 42%, transparent 74%),
+        radial-gradient(ellipse 55% 45% at 18% 12%, rgba(36, 62, 112, 0.36) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 40% at 85% 18%, rgba(44, 65, 104, 0.25) 0%, transparent 65%),
+        linear-gradient(180deg, #060B15 0%, #0C1526 54%, #121B30 100%);
+    }
+
+    .candle-breath {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle 42vmax at 50% 96%, rgba(240, 188, 102, 0.14) 0%, rgba(228, 165, 78, 0.04) 45%, transparent 72%);
+      animation: candleBreath 8s ease-in-out infinite;
+    }
+
+    @keyframes candleBreath {
+      0%, 100% { opacity: 0.72; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+
+    /* Subtle Film Grain Texture */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    #night-sky {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Subtle Framing Hairline */
+    .frame-border {
+      position: fixed;
+      inset: clamp(14px, 2.2vw, 32px);
+      z-index: 3;
+      pointer-events: none;
+      border: 1px solid rgba(228, 185, 107, 0.11);
+      border-radius: 4px;
+    }
+
+    .frame-corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: rgba(228, 185, 107, 0.42);
+      border-style: solid;
+    }
+    .frame-corner.tl { top: -1px; left: -1px; border-width: 1.5px 0 0 1.5px; }
+    .frame-corner.tr { top: -1px; right: -1px; border-width: 1.5px 1.5px 0 0; }
+    .frame-corner.bl { bottom: -1px; left: -1px; border-width: 0 0 1.5px 1.5px; }
+    .frame-corner.br { bottom: -1px; right: -1px; border-width: 0 1.5px 1.5px 0; }
+
+    /* Top Minimal Header Watermark */
+    .top-watermark {
+      position: fixed;
+      top: clamp(24px, 3.6vw, 48px);
+      left: clamp(28px, 4.2vw, 62px);
+      right: clamp(28px, 4.2vw, 62px);
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      font-size: clamp(12px, 1.05vw, 14px);
+      letter-spacing: 0.16em;
+      color: rgba(228, 185, 107, 0.65);
+      font-weight: 400;
+    }
+
+    .top-watermark .church-label {
+      color: rgba(248, 243, 232, 0.62);
+      letter-spacing: 0.14em;
+    }
+
+    /* Main Stage */
+    #stage {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(56px, 8vh, 104px) clamp(28px, 6vw, 108px) clamp(68px, 10vh, 114px);
+    }
+
+    .slide-shell {
+      width: 100%;
+      max-width: 1280px;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide-shell.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide-shell.leaving {
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    /* Cover & Closing Slides */
+    .ceremony-slide {
+      text-align: center;
+      max-width: 900px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(16px, 2.5vh, 28px);
+    }
+
+    .emblem-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .emblem-svg {
+      width: clamp(52px, 5.5vw, 76px);
+      height: clamp(52px, 5.5vw, 76px);
+      filter: drop-shadow(0 0 18px rgba(228, 185, 107, 0.35));
+    }
+
+    .flame-glow {
+      transform-origin: center bottom;
+      animation: flameFlicker 4.5s ease-in-out infinite;
+    }
+
+    @keyframes flameFlicker {
+      0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.95; }
+      35% { transform: scaleY(1.06) scaleX(0.96); opacity: 1; }
+      70% { transform: scaleY(0.97) scaleX(1.03); opacity: 0.88; }
+    }
+
+    .service-kicker {
+      font-size: clamp(12px, 1.2vw, 16px);
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .main-title {
+      font-family: var(--font-serif);
+      font-size: calc(clamp(2.2rem, 5.2vw, 4.5rem) * var(--scale));
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      line-height: 1.3;
+      color: var(--ivory);
+      text-shadow: 0 4px 32px rgba(0, 0, 0, 0.45), 0 0 40px rgba(228, 185, 107, 0.12);
+      word-break: keep-all;
+      text-wrap: balance;
+    }
+
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: min(320px, 64vw);
+    }
+
+    .gold-divider::before,
+    .gold-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(228, 185, 107, 0.55), transparent);
+    }
+
+    .gold-diamond {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      box-shadow: 0 0 10px rgba(228, 185, 107, 0.7);
+      flex-shrink: 0;
+    }
+
+    .service-subtitle {
+      font-family: var(--font-serif);
+      font-size: calc(clamp(1.02rem, 1.75vw, 1.48rem) * var(--scale));
+      line-height: 1.85;
+      color: var(--ivory-soft);
+      font-weight: 400;
+      word-break: keep-all;
+      text-wrap: balance;
+      max-width: 720px;
+    }
+
+    .scripture-block {
+      margin-top: clamp(10px, 2vh, 24px);
+      padding-top: clamp(14px, 2.2vh, 24px);
+      border-top: 1px solid rgba(228, 185, 107, 0.16);
+      max-width: 680px;
+    }
+
+    .scripture-text {
+      font-family: var(--font-serif);
+      font-size: calc(clamp(0.92rem, 1.25vw, 1.15rem) * var(--scale));
+      line-height: 1.8;
+      color: rgba(248, 243, 232, 0.82);
+      word-break: keep-all;
+      text-wrap: balance;
+    }
+
+    .scripture-ref {
+      margin-top: 8px;
+      font-size: clamp(12px, 1vw, 14px);
+      letter-spacing: 0.14em;
+      color: var(--gold);
+    }
+
+    /* Member Paired Slide (Gratitude -> Connect -> Hope) */
+    .member-slide {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(20px, 3.6vh, 42px);
+    }
+
+    .member-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.8s ease 0.08s, transform 0.8s ease 0.08s;
+    }
+
+    .slide-shell.visible .member-header {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .member-order {
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      color: rgba(228, 185, 107, 0.8);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .member-identity {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .member-name {
+      font-family: var(--font-serif);
+      font-size: calc(clamp(1.45rem, 2.5vw, 2.25rem) * var(--scale));
+      font-weight: 700;
+      color: var(--ivory);
+      letter-spacing: 0.05em;
+    }
+
+    .member-group {
+      font-size: calc(clamp(0.88rem, 1.15vw, 1.05rem) * var(--scale));
+      color: var(--gold-bright);
+      opacity: 0.82;
+      letter-spacing: 0.08em;
+    }
+
+    /* Connected Two-Column Grid */
+    .connect-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: stretch;
+      gap: clamp(20px, 3.4vw, 48px);
+    }
+
+    /* Single-Pane Layout (when only Prayer/Hope or only Gratitude is provided) */
+    .single-pane-wrap {
+      width: 100%;
+      max-width: 880px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .story-pane {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(24px, 3.2vw, 44px) clamp(24px, 3.2vw, 44px);
+      background: linear-gradient(160deg, rgba(255, 248, 232, 0.042) 0%, rgba(255, 248, 232, 0.014) 100%);
+      border: 1px solid rgba(228, 185, 107, 0.14);
+      border-radius: 6px;
+      box-shadow: 0 24px 60px rgba(3, 7, 15, 0.35), inset 0 1px 0 rgba(255, 248, 232, 0.06);
+      min-height: clamp(210px, 32vh, 360px);
+      width: 100%;
+    }
+
+    .story-pane.single-centered {
+      padding: clamp(28px, 4vw, 52px) clamp(28px, 4.4vw, 58px);
+      background: linear-gradient(160deg, rgba(228, 185, 107, 0.075) 0%, rgba(255, 248, 232, 0.018) 100%);
+      border-color: rgba(228, 185, 107, 0.25);
+      min-height: clamp(220px, 34vh, 360px);
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+    }
+
+    .story-pane.single-centered.short-prayer {
+      text-align: center;
+      align-items: center;
+    }
+
+    .story-pane.single-centered.short-prayer .pane-head {
+      justify-content: center;
+      width: min(320px, 75%);
+    }
+
+    .story-pane.single-centered.short-prayer .pane-rule-left {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(270deg, rgba(228, 185, 107, 0.42), transparent);
+    }
+
+    .story-pane.gratitude {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+    }
+
+    .story-pane.hope {
+      background: linear-gradient(160deg, rgba(228, 185, 107, 0.075) 0%, rgba(255, 248, 232, 0.018) 100%);
+      border-color: rgba(228, 185, 107, 0.24);
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.52s, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.52s;
+    }
+
+    .slide-shell.visible .story-pane.gratitude,
+    .slide-shell.visible .story-pane.hope,
+    .slide-shell.visible .story-pane.single-centered {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .pane-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: clamp(14px, 2.2vh, 26px);
+    }
+
+    .pane-year {
+      font-size: clamp(12px, 1vw, 13px);
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .pane-title {
+      font-family: var(--font-serif);
+      font-size: clamp(14px, 1.2vw, 17px);
+      letter-spacing: 0.16em;
+      color: var(--ivory-soft);
+      font-weight: 600;
+    }
+
+    .pane-rule {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(228, 185, 107, 0.38), transparent);
+    }
+
+    /* Natural Korean Editorial Typography & Paragraph Flow */
+    .story-quote {
+      font-family: var(--font-serif);
+      font-size: calc(clamp(1.1rem, 1.82vw, 1.56rem) * var(--scale));
+      line-height: 1.88;
+      color: var(--ivory);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      text-wrap: pretty;
+      letter-spacing: -0.015em;
+      display: flex;
+      flex-direction: column;
+      gap: 0.72em;
+    }
+
+    .story-quote.short-text {
+      font-size: calc(clamp(1.28rem, 2.18vw, 1.88rem) * var(--scale));
+      line-height: 1.8;
+      text-wrap: balance;
+    }
+
+    .story-quote.balanced-text {
+      text-wrap: balance;
+    }
+
+    .story-quote.medium-text {
+      font-size: calc(clamp(1.02rem, 1.52vw, 1.34rem) * var(--scale));
+      line-height: 1.84;
+    }
+
+    .story-quote.long-text {
+      font-size: calc(clamp(0.94rem, 1.26vw, 1.14rem) * var(--scale));
+      line-height: 1.78;
+    }
+
+    .quote-para {
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      text-wrap: inherit;
+    }
+
+    .prayer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.72em;
+    }
+
+    .prayer-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.55em;
+      align-items: baseline;
+    }
+
+    .prayer-num {
+      color: var(--gold);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.84em;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      padding-top: 0.1em;
+    }
+
+    .prayer-body {
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      text-wrap: pretty;
+    }
+
+    /* Center Connecting Thread ("잇다") */
+    .connector-bridge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      opacity: 0;
+      transform: scaleY(0.75);
+      transition: opacity 0.85s ease 0.36s, transform 0.85s ease 0.36s;
+    }
+
+    .slide-shell.visible .connector-bridge {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+
+    .connector-line {
+      width: 1px;
+      flex: 1;
+      min-height: 44px;
+      background: linear-gradient(180deg, transparent, rgba(228, 185, 107, 0.55), transparent);
+    }
+
+    .connector-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--gold);
+      font-family: var(--font-serif);
+      font-size: 13px;
+      letter-spacing: 0.1em;
+    }
+
+    .connector-star {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 1px solid rgba(228, 185, 107, 0.42);
+      background: rgba(228, 185, 107, 0.08);
+      box-shadow: 0 0 22px rgba(228, 185, 107, 0.25);
+    }
+
+    /* Auto-play Progress Hairline */
+    .progress-track {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2.5px;
+      z-index: 15;
+      background: rgba(255, 248, 232, 0.06);
+      pointer-events: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(201, 149, 70, 0.65), var(--gold-bright));
+      box-shadow: 0 0 10px rgba(228, 185, 107, 0.55);
+      transition: width 0.1s linear;
+    }
+
+    /* Floating Minimal Control Bar */
+    .control-bar {
+      position: fixed;
+      left: 50%;
+      bottom: clamp(18px, 3vh, 30px);
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(9, 15, 29, 0.78);
+      border: 1px solid rgba(228, 185, 107, 0.22);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      max-width: calc(100vw - 24px);
+    }
+
+    .control-bar.hidden-ui {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(10px);
+    }
+
+    .ctrl-sep {
+      width: 1px;
+      height: 18px;
+      background: rgba(228, 185, 107, 0.2);
+      margin: 0 4px;
+      flex-shrink: 0;
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ivory-soft);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(228, 185, 107, 0.14);
+      color: var(--ivory);
+    }
+
+    .ctrl-btn.active {
+      background: rgba(228, 185, 107, 0.2);
+      color: var(--gold-bright);
+    }
+
+    .ctrl-btn.icon-only {
+      width: 34px;
+      padding: 0;
+    }
+
+    .ctrl-btn.primary-play {
+      background: rgba(228, 185, 107, 0.22);
+      color: var(--gold-bright);
+      border: 1px solid rgba(228, 185, 107, 0.35);
+      padding: 0 14px;
+      font-weight: 500;
+    }
+
+    .ctrl-btn.primary-play:hover {
+      background: rgba(228, 185, 107, 0.34);
+    }
+
+    .slide-counter {
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      padding: 0 10px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .slide-counter:hover {
+      background: rgba(228, 185, 107, 0.12);
+      border-color: rgba(228, 185, 107, 0.24);
+    }
+
+    .slide-counter strong {
+      color: var(--ivory);
+      font-weight: 600;
+    }
+
+    .ctrl-select {
+      appearance: none;
+      background: rgba(255, 248, 232, 0.06);
+      color: var(--ivory-soft);
+      border: 1px solid rgba(228, 185, 107, 0.18);
+      border-radius: 999px;
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .ctrl-select option {
+      background: #0D1628;
+      color: var(--ivory);
+    }
+
+    /* Quick Jump Index Popover */
+    .index-popover {
+      position: fixed;
+      left: 50%;
+      bottom: 76px;
+      transform: translateX(-50%) translateY(8px);
+      z-index: 26;
+      width: min(560px, calc(100vw - 28px));
+      max-height: min(60vh, 420px);
+      display: flex;
+      flex-direction: column;
+      border-radius: 12px;
+      background: rgba(11, 18, 34, 0.96);
+      border: 1px solid rgba(228, 185, 107, 0.26);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      overflow: hidden;
+    }
+
+    .index-popover.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .index-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(228, 185, 107, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-bright);
+    }
+
+    .index-grid {
+      padding: 12px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 6px;
+    }
+
+    .index-item {
+      appearance: none;
+      border: 1px solid rgba(228, 185, 107, 0.14);
+      background: rgba(255, 248, 232, 0.03);
+      color: var(--ivory-soft);
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .index-item:hover {
+      background: rgba(228, 185, 107, 0.14);
+      border-color: rgba(228, 185, 107, 0.38);
+      color: var(--ivory);
+    }
+
+    .index-item.current {
+      background: rgba(228, 185, 107, 0.22);
+      border-color: var(--gold);
+      color: var(--ivory);
+    }
+
+    .index-item-meta {
+      font-size: 11px;
+      color: var(--gold);
+      opacity: 0.85;
+    }
+
+    /* BGM Popover */
+    .bgm-popover {
+      position: fixed;
+      left: 50%;
+      bottom: 76px;
+      transform: translateX(-50%) translateY(8px);
+      z-index: 25;
+      width: min(390px, calc(100vw - 28px));
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(11, 18, 34, 0.96);
+      border: 1px solid rgba(228, 185, 107, 0.28);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .bgm-popover.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .bgm-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .bgm-dropzone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px 12px;
+      margin-top: 8px;
+      border-radius: 10px;
+      border: 1.5px dashed rgba(228, 185, 107, 0.36);
+      background: rgba(228, 185, 107, 0.06);
+      color: var(--ivory-soft);
+      font-size: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .bgm-dropzone:hover,
+    .bgm-dropzone.dragover {
+      background: rgba(228, 185, 107, 0.16);
+      border-color: var(--gold-bright);
+      color: var(--ivory);
+    }
+
+    .bgm-dropzone strong {
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    .bgm-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .bgm-file-name {
+      font-size: 12px;
+      color: var(--ivory-soft);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .bgm-check-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--ivory-soft);
+      cursor: pointer;
+    }
+
+    .bgm-check-row input {
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    /* Blackout Screen */
+    .blackout-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: #020408;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 24px;
+    }
+
+    .blackout-screen.active {
+      opacity: 1;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .blackout-hint {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.22);
+      letter-spacing: 0.08em;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 60;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(15, 24, 43, 0.94);
+      border: 1px solid rgba(228, 185, 107, 0.35);
+      color: var(--ivory);
+      font-size: 13px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Editor Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      background: rgba(3, 6, 14, 0.62);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .editor-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      width: min(540px, 100vw);
+      background: rgba(10, 17, 32, 0.96);
+      border-left: 1px solid rgba(228, 185, 107, 0.22);
+      backdrop-filter: blur(22px);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: text;
+    }
+
+    .editor-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid rgba(228, 185, 107, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ivory);
+    }
+
+    .drawer-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .drawer-tabs {
+      display: flex;
+      gap: 4px;
+      padding: 10px 20px 0;
+      border-bottom: 1px solid rgba(228, 185, 107, 0.14);
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 14px;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--ivory);
+    }
+
+    .tab-btn.active {
+      color: var(--gold-bright);
+      border-bottom-color: var(--gold);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px 28px;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ivory-soft);
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .text-input, .text-area {
+      width: 100%;
+      background: rgba(255, 248, 232, 0.05);
+      border: 1px solid rgba(228, 185, 107, 0.22);
+      border-radius: 8px;
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      padding: 9px 12px;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .text-input:focus, .text-area:focus {
+      border-color: var(--gold);
+      background: rgba(255, 248, 232, 0.08);
+    }
+
+    .text-area {
+      resize: vertical;
+      min-height: 68px;
+      line-height: 1.55;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(228, 185, 107, 0.28);
+      background: rgba(228, 185, 107, 0.12);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      background: rgba(228, 185, 107, 0.24);
+      border-color: rgba(228, 185, 107, 0.5);
+    }
+
+    .btn.primary {
+      background: var(--gold);
+      color: #0B1221;
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+
+    .btn.primary:hover {
+      background: var(--gold-bright);
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border-color: rgba(255, 248, 232, 0.16);
+      color: var(--ivory-soft);
+    }
+
+    .btn.ghost:hover {
+      background: rgba(255, 248, 232, 0.08);
+      color: var(--ivory);
+    }
+
+    .btn.danger {
+      background: rgba(217, 83, 79, 0.14);
+      border-color: rgba(217, 83, 79, 0.35);
+      color: #F2A7A5;
+    }
+
+    .btn.danger:hover {
+      background: rgba(217, 83, 79, 0.26);
+    }
+
+    .btn.sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+
+    .member-card-edit {
+      padding: 14px;
+      border-radius: 10px;
+      background: rgba(255, 248, 232, 0.035);
+      border: 1px solid rgba(228, 185, 107, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .member-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .member-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .action-box {
+      padding: 14px;
+      border-radius: 10px;
+      background: rgba(228, 185, 107, 0.07);
+      border: 1px solid rgba(228, 185, 107, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .shortcut-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ivory-soft);
+    }
+
+    .shortcut-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: rgba(255, 248, 232, 0.04);
+    }
+
+    kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(228, 185, 107, 0.18);
+      color: var(--gold-bright);
+      border: 1px solid rgba(228, 185, 107, 0.3);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 820px) {
+      #stage {
+        padding: 58px 20px 84px;
+        overflow-y: auto;
+        align-items: center;
+      }
+
+      .connect-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .story-pane, .story-pane.single-centered {
+        min-height: auto;
+        padding: 18px 20px;
+      }
+
+      .connector-bridge {
+        flex-direction: row;
+        width: 100%;
+        padding: 0 18px;
+      }
+
+      .connector-line {
+        height: 1px;
+        min-height: 1px;
+        width: auto;
+        background: linear-gradient(90deg, transparent, rgba(228, 185, 107, 0.55), transparent);
+      }
+
+      .connector-node {
+        flex-direction: row;
+      }
+
+      .hide-mobile {
+        display: none !important;
+      }
+
+      .control-bar {
+        padding: 6px 8px;
+        gap: 4px;
+      }
+
+      .ctrl-btn {
+        padding: 0 8px;
+        font-size: 12px;
+      }
+
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .candle-breath, .flame-glow {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Layered Background -->
+  <div class="stage-backdrop" aria-hidden="true"></div>
+  <div class="candle-breath" aria-hidden="true"></div>
+  <canvas id="night-sky" aria-hidden="true"></canvas>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Subtle Frame -->
+  <div class="frame-border" aria-hidden="true">
+    <span class="frame-corner tl"></span>
+    <span class="frame-corner tr"></span>
+    <span class="frame-corner bl"></span>
+    <span class="frame-corner br"></span>
+  </div>
+
+  <!-- Top Watermark -->
+  <header class="top-watermark">
+    <span id="top-title-mark">감사와 소망을 잇다</span>
+    <span id="top-church-mark" class="church-label">다산로교회</span>
+  </header>
+
+  <!-- Main Slideshow Stage -->
+  <main id="stage" role="region" aria-label="다산로교회 송구영신 예배 슬라이드 쇼">
+    <div id="slide-shell" class="slide-shell"></div>
+  </main>
+
+  <!-- Auto-Play Progress Line -->
+  <div class="progress-track" aria-hidden="true">
+    <div id="progress-bar" class="progress-bar"></div>
+  </div>
+
+  <!-- Floating Bottom Control Bar -->
+  <nav id="control-bar" class="control-bar" aria-label="슬라이드 쇼 제어">
+    <button id="btn-prev" class="ctrl-btn icon-only" title="이전 슬라이드 (←)" aria-label="이전 슬라이드">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+
+    <button id="btn-play" class="ctrl-btn primary-play" title="자동 재생 / 일시정지 (Space)">
+      <span id="play-icon">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+      </span>
+      <span id="play-label">자동 재생</span>
+    </button>
+
+    <button id="btn-next" class="ctrl-btn icon-only" title="다음 슬라이드 (→)" aria-label="다음 슬라이드">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+
+    <button class="slide-counter" id="slide-counter" title="클릭하여 전체 슬라이드 목차 보기"><strong>1</strong> / 29</button>
+
+    <span class="ctrl-sep hide-mobile"></span>
+
+    <select id="interval-select" class="ctrl-select hide-mobile" title="슬라이드 전환 간격" aria-label="슬라이드 전환 간격">
+      <option value="6">6초</option>
+      <option value="8">8초</option>
+      <option value="10" selected>10초</option>
+      <option value="12">12초</option>
+      <option value="15">15초</option>
+      <option value="20">20초</option>
+    </select>
+
+    <button id="btn-loop" class="ctrl-btn active hide-mobile" title="반복 재생 켜기/끄기">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+      <span>반복</span>
+    </button>
+
+    <span class="ctrl-sep"></span>
+
+    <button id="btn-bgm" class="ctrl-btn" title="배경 음악 (BGM) 설정">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span class="hide-mobile">BGM</span>
+    </button>
+
+    <button id="btn-blackout" class="ctrl-btn icon-only hide-mobile" title="화면 암전 (B)" aria-label="화면 암전">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+
+    <button id="btn-editor" class="ctrl-btn" title="성도 내용 편집 및 설정 (E)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span>편집</span>
+    </button>
+
+    <button id="btn-fullscreen" class="ctrl-btn icon-only" title="전체화면 전환 (F)" aria-label="전체화면 전환">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+    </button>
+  </nav>
+
+  <!-- Slide Quick-Jump Index Popover -->
+  <div id="index-popover" class="index-popover" role="dialog" aria-label="슬라이드 목차">
+    <div class="index-header">
+      <span>전체 슬라이드 바로가기</span>
+      <button id="btn-index-close" class="btn ghost sm" style="padding:2px 8px;">닫기</button>
+    </div>
+    <div id="index-grid" class="index-grid"></div>
+  </div>
+
+  <!-- BGM Popover -->
+  <div id="bgm-popover" class="bgm-popover" role="dialog" aria-label="배경 음악 설정">
+    <div class="bgm-title">
+      <span>예배 배경 음악 (BGM) 올리기</span>
+      <button id="btn-bgm-close" class="btn ghost sm" style="padding:2px 8px;">닫기</button>
+    </div>
+    <p class="field-hint">MP3, WAV, M4A 음원을 올리면 브라우저에 자동 저장되며, <strong>완성본 HTML 다운로드</strong> 시 음원까지 함께 내장됩니다.</p>
+    <label id="bgm-dropzone" class="bgm-dropzone">
+      <strong>음원 파일 선택하기</strong>
+      <span>또는 여기로 음원 파일을 끌어다 놓으세요 (MP3 · WAV · M4A)</span>
+      <input id="bgm-file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac" style="display:none;" />
+    </label>
+    <div class="bgm-row">
+      <span id="bgm-file-name" class="bgm-file-name">등록된 음원 없음</span>
+      <button id="btn-bgm-clear" class="btn danger sm" style="display:none;">제거</button>
+    </div>
+    <div class="bgm-row">
+      <button id="btn-bgm-toggle" class="btn primary sm" disabled>재생</button>
+      <span style="font-size:12px; color:var(--muted);">음량</span>
+      <input id="bgm-volume" type="range" min="0" max="1" step="0.02" value="0.55" style="flex:1; accent-color:var(--gold);" />
+    </div>
+    <label class="bgm-check-row">
+      <input id="bgm-auto-start" type="checkbox" checked />
+      <span>슬라이드 자동 재생 시 BGM 함께 시작</span>
+    </label>
+    <audio id="bgm-audio" loop></audio>
+  </div>
+
+  <!-- Blackout Overlay -->
+  <div id="blackout-screen" class="blackout-screen" title="클릭하거나 B / Esc 키로 복귀">
+    <span class="blackout-hint">암전 중 · 클릭하거나 B 키를 눌러 화면을 복귀하세요</span>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Editor Drawer Backdrop & Panel -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="editor-drawer" class="editor-drawer" aria-label="슬라이드 쇼 내용 편집">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-title">감사와 소망 편집</div>
+        <div class="drawer-subtitle">수정 즉시 슬라이드에 반영되며 브라우저에 자동 저장됩니다</div>
+      </div>
+      <button id="btn-close-drawer" class="btn ghost sm">닫기</button>
+    </div>
+
+    <div class="drawer-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="members" role="tab">성도 목록 (<span id="member-count-tab">27</span>)</button>
+      <button class="tab-btn" data-tab="bulk" role="tab">엑셀·일괄 입력</button>
+      <button class="tab-btn" data-tab="settings" role="tab">예배 설정 · 저장</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Tab 1: Members List -->
+      <section id="tab-members" class="tab-panel active">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span class="field-hint">문장 중간에서 억지로 줄바꿈하지 않으면 화면 폭에 맞춰 어절 단위로 자연스럽게 배치됩니다.</span>
+          <button id="btn-add-member" class="btn primary sm">+ 성도 추가</button>
+        </div>
+        <div id="members-editor-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+      </section>
+
+      <!-- Tab 2: Bulk Paste / CSV -->
+      <section id="tab-bulk" class="tab-panel">
+        <div class="action-box">
+          <div class="field-label" style="color:var(--gold-bright);">구글 설문지 · 엑셀에서 복사해 바로 붙여넣기</div>
+          <p class="field-hint">
+            한 줄에 한 성도씩, <strong>이름(필수) · 소속(선택) · 감사 내용 · 소망 내용</strong> 순서로 탭(Tab) 또는 <code>|</code> 기호로 구분해 붙여넣으세요.<br />
+            3칸만 있으면 자동으로 <strong>이름 · 감사 · 소망</strong>으로 인식합니다.
+          </p>
+          <textarea id="bulk-textarea" class="text-area" style="min-height:170px; font-size:12px;" placeholder="예시:&#10;홍길동 집사 | 빌립전도회 | 올 한 해 감사 제목 | 새해 소망 및 기도 제목"></textarea>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button id="btn-bulk-replace" class="btn primary sm">현재 목록 전체 교체</button>
+            <button id="btn-bulk-append" class="btn sm">기존 목록 뒤에 추가</button>
+          </div>
+        </div>
+
+        <div class="action-box" style="background:rgba(255,248,232,0.03); border-color:rgba(228,185,107,0.16);">
+          <div class="field-label">CSV / JSON 파일 불러오기 · 양식 받기</div>
+          <p class="field-hint">구글 스프레드시트 CSV 또는 JSON 백업 파일을 바로 불러올 수 있습니다.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <label class="btn sm" style="cursor:pointer;">
+              CSV / JSON 파일 열기
+              <input id="file-import-input" type="file" accept=".csv,.tsv,.txt,.json" style="display:none;" />
+            </label>
+            <button id="btn-download-csv-sample" class="btn ghost sm">현재 목록 CSV 저장</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Service Settings & Standalone Export -->
+      <section id="tab-settings" class="tab-panel">
+        <div class="action-box">
+          <div class="field-label" style="color:var(--gold-bright);">예배 배경 음악 (BGM) 올리기</div>
+          <p class="field-hint">
+            MP3·WAV·M4A 음원을 올리면 바로 재생되며, 아래 <strong>완성본 HTML 파일 다운로드</strong> 시 음악까지 파일 하나에 통째로 내장됩니다.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+            <button id="btn-settings-upload-bgm" class="btn sm">음원 파일 올리기</button>
+            <span id="settings-bgm-status" class="field-hint" style="color:var(--ivory-soft);">등록된 음원 없음</span>
+          </div>
+        </div>
+
+        <div class="action-box">
+          <div class="field-label" style="color:var(--gold-bright);">교회 방송실용 완성본 파일 저장</div>
+          <p class="field-hint">
+            지금 입력된 모든 성도님들의 내용, 예배 설정, <strong>올린 배경 음악</strong>이 하나로 담긴 <strong>단독 HTML 파일</strong>을 내려받습니다. 인터넷이 없는 교회 컴퓨터에서도 더블클릭만으로 바로 실행됩니다.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button id="btn-export-html" class="btn primary">완성본 HTML 파일 다운로드</button>
+            <button id="btn-export-json" class="btn ghost sm">JSON 백업</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="set-title">슬라이드 쇼 제목</label>
+          <input id="set-title" class="text-input" type="text" />
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label" for="set-church">교회명 (선택)</label>
+            <input id="set-church" class="text-input" type="text" placeholder="예: 다산로교회" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="set-kicker">상단 예배 표기</label>
+            <input id="set-kicker" class="text-input" type="text" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label" for="set-year-from">지나온 해 (감사)</label>
+            <input id="set-year-from" class="text-input" type="text" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="set-year-to">다가오는 해 (소망)</label>
+            <input id="set-year-to" class="text-input" type="text" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="set-subtitle">오프닝 부제목</label>
+          <textarea id="set-subtitle" class="text-area" style="min-height:58px;"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="set-open-verse">오프닝 성경 구절</label>
+          <textarea id="set-open-verse" class="text-area" style="min-height:54px;"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="set-open-ref">오프닝 성경 장절</label>
+          <input id="set-open-ref" class="text-input" type="text" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="set-close-title">엔딩 축복 메시지</label>
+          <textarea id="set-close-title" class="text-area" style="min-height:58px;"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="set-close-verse">엔딩 성경 구절</label>
+          <textarea id="set-close-verse" class="text-area" style="min-height:54px;"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="set-close-ref">엔딩 성경 장절</label>
+          <input id="set-close-ref" class="text-input" type="text" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="set-scale">글자 크기 조절 (예배당 스크린 맞춤)</label>
+          <select id="set-scale" class="text-input">
+            <option value="0.9">조금 작게 (90%)</option>
+            <option value="1">기본 크기 (100%)</option>
+            <option value="1.12">크게 — 예배당 프로젝터 추천 (112%)</option>
+            <option value="1.24">아주 크게 (124%)</option>
+          </select>
+        </div>
+
+        <div class="field-group" style="margin-top:6px;">
+          <div class="field-label">방송실 단축키 안내</div>
+          <div class="shortcut-grid">
+            <div class="shortcut-item"><span>이전 / 다음</span><span><kbd>←</kbd> <kbd>→</kbd></span></div>
+            <div class="shortcut-item"><span>자동 재생</span><kbd>Space</kbd></div>
+            <div class="shortcut-item"><span>전체화면</span><kbd>F</kbd></div>
+            <div class="shortcut-item"><span>화면 암전</span><kbd>B</kbd></div>
+            <div class="shortcut-item"><span>컨트롤 숨김</span><kbd>H</kbd></div>
+            <div class="shortcut-item"><span>편집 창</span><kbd>E</kbd></div>
+          </div>
+        </div>
+
+        <div style="padding-top:10px; border-top:1px solid rgba(228,185,107,0.14); display:flex; justify-content:flex-end;">
+          <button id="btn-reset-default" class="btn danger sm">처음 저장된 목록으로 복원</button>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <!-- Embedded Presentation Data -->
+  <script id="embedded-data" type="application/json">
+  {
+    "exportId": "dasanro-2026-2027-v4",
+    "settings": {
+      "title": "감사와 소망을 잇다",
+      "kicker": "2026 — 2027 송구영신 예배",
+      "churchName": "다산로교회",
+      "subtitle": "지나온 한 해의 은혜를 기억하며,\n새해의 소망과 기도를 하나님께 올려드립니다",
+      "yearFrom": "2026",
+      "yearTo": "2027",
+      "openingVerse": "여호와께 감사하라 그는 선하시며 그 인자하심이 영원함이로다",
+      "openingRef": "시편 107편 1절",
+      "closingTitle": "지나온 감사가 새해의 소망으로 이어져\n다산로교회 모든 성도의 걸음마다\n하나님의 빛이 머물기를 기도합니다",
+      "closingVerse": "주의 말씀은 내 발에 등이요 내 길에 빛이니이다",
+      "closingRef": "시편 119편 105절",
+      "fontScale": 1,
+      "intervalSeconds": 10,
+      "loop": true
+    },
+    "members": [
+      {
+        "name": "오석원 집사",
+        "group": "빌립전도회",
+        "gratitude": "빌립전도회에서 믿음의 선후배님들을 만나, 혼자서는 못 했을 의미 있는 도전을 함께하게 하심에 깊이 감사드립니다.",
+        "hope": "새해에 맡겨주신 직분을 초심을 잃지 않는 겸손함과 지치지 않는 열정으로 잘 감당하게 하시고, 저희 가정의 평안과 건강을 주님께서 붙들어 주옵소서."
+      },
+      {
+        "name": "유성준 집사",
+        "group": "빌립전도회",
+        "gratitude": "빌립회원들과 함께한 찬양대회와 여름수련회를 은혜 가운데 마치게 하시고,\n안수집사 직분과 새로운 사업의 시작을 허락하신 하나님께 감사드립니다.",
+        "hope": "새해에도 맡겨주신 직분을 충성되이 감당하며, 날마다 주님의 은혜 가운데 살아가게 하옵소서."
+      },
+      {
+        "name": "안재규 장로",
+        "group": "빌립전도회",
+        "gratitude": "어렵고 힘겨운 순간도 있었지만, 주어진 역할을 주의 은혜로 잘 감당하게 하심에 감사드립니다.",
+        "hope": "삶의 변화 속에서 바른 선택을 할 수 있는 분별력을 주시고,\n자녀들의 진학과 앞길을 주님께서 친히 인도하여 주옵소서."
+      },
+      {
+        "name": "이현래 집사",
+        "group": "빌립전도회",
+        "gratitude": "할 수 있는 것은 할 수 있게,\n할 수 없는 것은 기다리고 인내할 수 있게 해 주심에 감사드립니다.",
+        "hope": "고난 가운데서도 하나님께 찬양과 감사를 드리는 믿음을 허락하여 주옵소서."
+      },
+      {
+        "name": "양승용 집사",
+        "group": "빌립전도회",
+        "gratitude": "늘 함께하시며 기도할 수 있게 인도하신 하나님과,\n빌립 형제님들이 함께하는 다산로교회를 허락하심에 범사로 감사드립니다.",
+        "hope": "모든 근심과 걱정을 내려놓고 감사함으로 기도드리며,\n자녀들이 하나님 안에서 신실한 믿음의 사람으로 자라가게 하옵소서."
+      },
+      {
+        "name": "이혁 집사",
+        "group": "빌립전도회",
+        "gratitude": "어렵고 힘든 과정 가운데서도 날마다 말씀 앞에 세워주신 하나님께 감사드립니다.",
+        "hope": "받은 은혜를 일상 속에서 삶으로 실천하며, 믿음이 날마다 자라가고 전진하는 한 해가 되게 하옵소서."
+      },
+      {
+        "name": "김민아",
+        "group": "",
+        "gratitude": "올 한 해 말씀 안에서 배우고 자라나게 하시며, 주의 약속을 이루신 하나님께 감사드립니다.",
+        "hope": "주님께 배운 말씀과 은혜를 이웃과 세상에 흘려보내는 한 해가 되게 하옵소서."
+      },
+      {
+        "name": "박선영",
+        "group": "",
+        "gratitude": "한국에 잘 정착하여 온 가족이 무사히 한 해를 보내게 하신 하나님께 감사드립니다.",
+        "hope": "새해에도 가족 모두 강건하게 지켜주시고, 하나님의 은혜 안에서 주님과 동행하는 삶을 살도록 인도하여 주옵소서."
+      },
+      {
+        "name": "남윤정",
+        "group": "",
+        "gratitude": "모든 기도에 응답하시며 제 삶을 새롭게 변화시켜 주시고,\n주님을 사모하는 귀한 만남 속에서 감사하는 마음으로 살게 하심에 감사드립니다.",
+        "hope": "사랑하는 가족 모두 건강하게 지켜주시고, 주님 안에서 안전하고 평안한 한 해를 보내게 하여 주옵소서."
+      },
+      {
+        "name": "김유미",
+        "group": "",
+        "gratitude": "온 가족의 건강을 무탈하게 지켜주시고, 각자의 자리에서 맡은 바를 감당하게 하신 은혜에 감사드립니다.",
+        "hope": "새해에는 하나님의 말씀이 삶의 중심이자 일상이 되는 복된 한 해가 되게 하옵소서."
+      },
+      {
+        "name": "김희락",
+        "group": "",
+        "gratitude": "올 한 해도 사랑하는 가족 모두를 건강하고 평안하게 지켜주신 하나님께 감사드립니다.",
+        "hope": "새해에는 말씀과 더 가까이 동행하며, 맡겨진 모든 일을 주님의 지혜로 감당하게 하옵소서."
+      },
+      {
+        "name": "김지혜",
+        "group": "에스더 1구역",
+        "gratitude": "심신이 지쳤던 한 해였지만, 그 자리에서 저를 깊이 위로하시는 하나님을 만나게 하심에 감사드립니다.",
+        "hope": "온 식구가 예수 그리스도로 옷 입고 하나님과 친밀한 삶을 살게 하옵소서.\n준근이와 선근이에게 건강을 주시고, 세상의 가치보다 하나님을 높이며 특별히 준근이가 주님 품으로 돌아오게 하옵소서."
+      },
+      {
+        "name": "김나형",
+        "group": "에스더 1구역",
+        "gratitude": "한 해 동안 저희의 몸과 마음을 평안히 지켜주신 하나님의 은혜에 감사드립니다.",
+        "hope": "새해에는 율이와 함께 주님과 더욱 깊이 교제하며 친밀해지는 한 해가 되게 하옵소서."
+      },
+      {
+        "name": "김연아",
+        "group": "에스더 1구역",
+        "gratitude": "올 한 해도 건강한 모습으로 주님의 예배 자리를 지키게 하신 은혜에 감사드립니다.",
+        "hope": "새해에도 온 가족이 주님 안에서 영육 간에 강건하고 평안하게 살아가게 하옵소서."
+      },
+      {
+        "name": "이향기",
+        "group": "에스더 1구역",
+        "gratitude": "당연한 것이 하나도 없는 삶 속에서, 모든 것이 주님의 은혜임을 깨닫게 하심에 깊이 감사드립니다.",
+        "hope": "“항상 기뻐하라 쉬지 말고 기도하라 범사에 감사하라” (살전 5:16-18)\n그리스도 예수 안에서 향하신 하나님의 뜻대로 살아가는 한 해가 되게 하옵소서."
+      },
+      {
+        "name": "정시내",
+        "group": "에스더 1구역",
+        "gratitude": "지나온 한 해의 걸음마다 주님의 세밀한 동행을 느끼게 하심에 감사드립니다.",
+        "hope": "새롭게 허락하신 자리에서 주님의 은혜로 깊이 뿌리내리고 아름답게 성장하게 하옵소서."
+      },
+      {
+        "name": "정평화",
+        "group": "에스더 1구역",
+        "gratitude": "쉽지 않은 환경 속에서도 흔들리지 않게 붙들어 주시고 지켜주신 하나님께 감사드립니다.",
+        "hope": "다가오는 새해에도 사랑하는 가족 모두를 건강과 평안으로 지켜주옵소서."
+      },
+      {
+        "name": "김윤희",
+        "group": "에스더 1구역",
+        "gratitude": "지친 일상 속에서도 다시 일어설 수 있는 작은 힘과 소망을 주신 하나님께 감사드립니다.",
+        "hope": "새해에는 온 가족이 건강하고, 주님의 인도하심 속에 평탄한 길을 걸어가게 하옵소서."
+      },
+      {
+        "name": "김병복 장로",
+        "group": "바울 구역",
+        "gratitude": "",
+        "hope": "새해에도 오직 주님만 바라보며,\n주께서 맡겨주신 귀한 사명에 끝까지 충성하는 삶을 살게 하옵소서."
+      },
+      {
+        "name": "박상훈 장로",
+        "group": "바울 구역",
+        "gratitude": "",
+        "hope": "다가오는 새해에도 사랑하는 온 가족의 영육을 강건하게 지켜주시고,\n주님의 평안과 은혜가 가정 위에 늘 머물게 하옵소서."
+      },
+      {
+        "name": "장영민 장로",
+        "group": "바울 구역",
+        "gratitude": "1. 김창순 권사님께서 후두암을 이겨내고 회복하게 하신 치유의 은혜에 감사드립니다.\n2. 한 해 동안 온 가족의 건강과 평안한 일상을 지켜주시고, 필요한 모든 것을 채워주심에 감사드립니다.",
+        "hope": "1. 모든 걸음을 주님께 맡기오니 앞서 길을 인도하시고, 맡겨진 소임을 감당할 능력을 더하여 주옵소서.\n2. 자녀들이 예배의 기쁨을 회복하고, 하나님의 크신 사랑을 잊지 않으며 살아가게 하옵소서."
+      },
+      {
+        "name": "김성옥 장로",
+        "group": "바울 구역",
+        "gratitude": "",
+        "hope": "새해에는 사랑하는 가족 모두의 건강을 주님께서 친히 지켜주시고,\n강건함과 평안으로 동행하여 주옵소서."
+      },
+      {
+        "name": "양서인 권사",
+        "group": "",
+        "gratitude": "",
+        "hope": "1. 믿음: 날마다 말씀과 기도로 주님과 동행하며 감사가 넘치는 한 해가 되게 하옵소서.\n2. 건강: 몸과 마음을 지켜주시고, 어머니를 섬기는 걸음에 지치지 않도록 새 힘과 쉼을 주옵소서.\n3. 사업: 어려운 시기를 지나는 사업장의 막힌 길을 열어 회복시키시고, 낙심치 않고 지혜롭게 감당하게 하옵소서."
+      },
+      {
+        "name": "김양임 권사",
+        "group": "",
+        "gratitude": "",
+        "hope": "1. 새해에도 온 가족의 건강을 지켜주시고 주님의 축복으로 채워주옵소서.\n2. 결혼을 앞둔 아들의 새 가정 위에 주님의 은총과 사랑이 가득하게 하옵소서.\n3. 한솔이가 나아가야 할 가장 선한 길로 주님께서 속히 인도하여 주옵소서."
+      },
+      {
+        "name": "김경해 권사",
+        "group": "",
+        "gratitude": "",
+        "hope": "1. 온 가족과 친지들이 영육 간에 강건하여 하나님의 뜻 안에서 평안히 살아가게 하옵소서.\n2. 교회와 일터의 모든 직분을 은혜로 감당하며 주님의 빛을 발하게 하옵소서.\n3. 민호와 다희가 하나님 기뻐하시는 천국 가정을 이루도록 모든 과정을 성령님께서 순조롭게 인도하여 주옵소서.\n4. 예람의 ‘릿톡’ 사업이 하나님의 뜻에 합당하게 세워지도록 악한 세력으로부터 지켜주옵소서."
+      },
+      {
+        "name": "백응섭 장로",
+        "group": "베드로전도회",
+        "gratitude": "지난 한 해 목사님과 성도님들의 사랑 안에서 평안히 지내며, 불편한 몸에도 주일마다 성전에서 예배드리게 하심에 감사드립니다.\n경제적인 부족함 없이 채워주시고, 베드로전도회 회원들과 서로 사랑하고 존경하며 건강히 동행하게 하심에 영광을 올려드립니다.",
+        "hope": "새해에도 우리 교회가 부흥하여 하나님께 영광 돌리며, 모든 성도들이 담임목사님의 사랑과 말씀으로 양육받아 믿음이 더욱 성장하게 하옵소서.\n교회와 각 기관, 모든 가정이 하나님의 은총 가운데 사랑과 풍족함으로 형통하며 오직 주님께만 영광이 되는 한 해가 되게 하옵소서."
+      },
+      {
+        "name": "김정규 성도",
+        "group": "",
+        "gratitude": "마지막 한 장을 남긴 달력을 넘기며 지나온 시간을 돌아봅니다.\n2026년의 기뻤던 일도, 힘들었던 일도 모두 아름다운 추억과 은혜의 흔적으로 남겨주신 하나님께 감사드립니다.",
+        "hope": "다가오는 희망찬 2027년 새해에는 주님 주시는 기쁨과 소망을 가득 품고,\n서로 사랑하며 새로운 계획 속에 웃음꽃 피우는 행복한 한 해가 되게 하옵소서."
+      }
+    ]
+  }
+  </script>
+
+  <!-- Embedded Background Audio (Populated automatically when exporting standalone HTML with uploaded BGM) -->
+  <script id="embedded-bgm" type="application/json">{"name":"holy night(2).mp3","dataUrl":"./holy_night_2.mp3"}</script>
+
+  <script>
+    (function () {
+      const embeddedRaw = document.getElementById("embedded-data").textContent;
+      const DEFAULT_DATA = JSON.parse(embeddedRaw);
+      const STORAGE_KEY = "gratitude_hope_slideshow_" + (DEFAULT_DATA.exportId || "default");
+
+      let state = loadState();
+      let currentIndex = 0;
+      let isPlaying = false;
+      let isBlackout = false;
+      let forceHideControls = false;
+      let autoTimer = null;
+      let progressFrame = null;
+      let slideStartTime = 0;
+      let uiIdleTimer = null;
+
+      // DOM References
+      const stage = document.getElementById("stage");
+      const slideShell = document.getElementById("slide-shell");
+      const progressBar = document.getElementById("progress-bar");
+      const controlBar = document.getElementById("control-bar");
+      const topTitleMark = document.getElementById("top-title-mark");
+      const topChurchMark = document.getElementById("top-church-mark");
+      const slideCounter = document.getElementById("slide-counter");
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+      const btnPlay = document.getElementById("btn-play");
+      const playIcon = document.getElementById("play-icon");
+      const playLabel = document.getElementById("play-label");
+      const intervalSelect = document.getElementById("interval-select");
+      const btnLoop = document.getElementById("btn-loop");
+      const btnBgm = document.getElementById("btn-bgm");
+      const bgmPopover = document.getElementById("bgm-popover");
+      const btnBgmClose = document.getElementById("btn-bgm-close");
+      const bgmDropzone = document.getElementById("bgm-dropzone");
+      const bgmFileInput = document.getElementById("bgm-file-input");
+      const bgmFileName = document.getElementById("bgm-file-name");
+      const btnBgmClear = document.getElementById("btn-bgm-clear");
+      const btnBgmToggle = document.getElementById("btn-bgm-toggle");
+      const bgmVolume = document.getElementById("bgm-volume");
+      const bgmAutoStart = document.getElementById("bgm-auto-start");
+      const btnSettingsUploadBgm = document.getElementById("btn-settings-upload-bgm");
+      const settingsBgmStatus = document.getElementById("settings-bgm-status");
+      const bgmAudio = document.getElementById("bgm-audio");
+      const indexPopover = document.getElementById("index-popover");
+      const btnIndexClose = document.getElementById("btn-index-close");
+      const indexGrid = document.getElementById("index-grid");
+      const btnBlackout = document.getElementById("btn-blackout");
+      const blackoutScreen = document.getElementById("blackout-screen");
+      const btnEditor = document.getElementById("btn-editor");
+      const btnFullscreen = document.getElementById("btn-fullscreen");
+      const drawerBackdrop = document.getElementById("drawer-backdrop");
+      const editorDrawer = document.getElementById("editor-drawer");
+      const btnCloseDrawer = document.getElementById("btn-close-drawer");
+      const membersEditorList = document.getElementById("members-editor-list");
+      const memberCountTab = document.getElementById("member-count-tab");
+      const toastEl = document.getElementById("toast");
+
+      function deepClone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function loadState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.settings && Array.isArray(parsed.members)) {
+              return {
+                exportId: DEFAULT_DATA.exportId,
+                settings: Object.assign({}, DEFAULT_DATA.settings, parsed.settings),
+                members: parsed.members
+              };
+            }
+          }
+        } catch (e) {}
+        return deepClone(DEFAULT_DATA);
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2600);
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function getSlides() {
+        const slides = [{ type: "cover" }];
+        state.members.forEach((m, idx) => {
+          slides.push({ type: "member", member: m, memberIndex: idx });
+        });
+        slides.push({ type: "closing" });
+        return slides;
+      }
+
+      function getTextSizeClass(text, isSinglePane) {
+        const len = (text || "").trim().length;
+        if (isSinglePane) {
+          if (len <= 72) return "short-text";
+          if (len > 195) return "long-text";
+          if (len > 120) return "medium-text";
+          return "";
+        }
+        if (len <= 56) return "balanced-text";
+        if (len > 140) return "long-text";
+        if (len > 90) return "medium-text";
+        return "";
+      }
+
+      function renderQuoteHtml(rawText) {
+        const lines = String(rawText || "")
+          .split(/\r?\n/)
+          .map(l => l.trim())
+          .filter(Boolean);
+
+        if (lines.length === 0) return "";
+
+        const isNumberedList = lines.length >= 2 && lines.every(l => /^\d+[.)]\s*/.test(l));
+        if (isNumberedList) {
+          const items = lines.map(line => {
+            const match = line.match(/^(\d+[.)])\s*(.*)$/);
+            const num = match ? match[1] : "";
+            const body = match ? match[2] : line;
+            return `<li class="prayer-item"><span class="prayer-num">${escapeHtml(num)}</span><span class="prayer-body">${escapeHtml(body)}</span></li>`;
+          }).join("");
+          return `<ol class="prayer-list">${items}</ol>`;
+        }
+
+        return lines.map(line => `<p class="quote-para">${escapeHtml(line)}</p>`).join("");
+      }
+
+      function renderCandleEmblem() {
+        return `
+          <div class="emblem-wrap" aria-hidden="true">
+            <svg class="emblem-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="40" cy="34" r="24" fill="url(#halo)" opacity="0.55"/>
+              <path class="flame-glow" d="M40 12C40 12 48.5 23.2 48.5 31.2C48.5 36.1 44.7 40 40 40C35.3 40 31.5 36.1 31.5 31.2C31.5 23.2 40 12 40 12Z" fill="url(#flameOuter)"/>
+              <path class="flame-glow" d="M40 21C40 21 44.2 27.2 44.2 31.6C44.2 34.3 42.3 36.5 40 36.5C37.7 36.5 35.8 34.3 35.8 31.6C35.8 27.2 40 21 40 21Z" fill="#FFF8E6"/>
+              <line x1="40" y1="40" x2="40" y2="45" stroke="#E4B96B" stroke-width="1.3" stroke-linecap="round"/>
+              <rect x="35.5" y="45" width="9" height="20" rx="2" stroke="#E4B96B" stroke-width="1.2" fill="rgba(228,185,107,0.12)"/>
+              <path d="M22 65.5C28 63.5 52 63.5 58 65.5" stroke="#E4B96B" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+              <path d="M14 48C22 57 58 57 66 48" stroke="#E4B96B" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.45"/>
+              <defs>
+                <radialGradient id="halo" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(40 32) rotate(90) scale(24)">
+                  <stop stop-color="#F6D594" stop-opacity="0.75"/>
+                  <stop offset="1" stop-color="#E4B96B" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="flameOuter" x1="40" y1="12" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFF2CC"/>
+                  <stop offset="0.55" stop-color="#E8B861"/>
+                  <stop offset="1" stop-color="#C28132"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        `;
+      }
+
+      function buildSlideMarkup(slide) {
+        const s = state.settings;
+        if (slide.type === "cover") {
+          return `
+            <article class="ceremony-slide">
+              ${renderCandleEmblem()}
+              <div class="service-kicker">${escapeHtml(s.churchName ? s.churchName + " · " + s.kicker : s.kicker)}</div>
+              <h1 class="main-title">${escapeHtml(s.title)}</h1>
+              <div class="gold-divider"><span class="gold-diamond"></span></div>
+              <p class="service-subtitle">${escapeHtml(s.subtitle).replace(/\n/g, "<br/>")}</p>
+              ${s.openingVerse ? `
+                <div class="scripture-block">
+                  <p class="scripture-text">“${escapeHtml(s.openingVerse)}”</p>
+                  ${s.openingRef ? `<div class="scripture-ref">${escapeHtml(s.openingRef)}</div>` : ""}
+                </div>
+              ` : ""}
+            </article>
+          `;
+        }
+
+        if (slide.type === "closing") {
+          return `
+            <article class="ceremony-slide">
+              ${renderCandleEmblem()}
+              <div class="service-kicker">${escapeHtml(s.yearTo)} 새해 축복</div>
+              <h1 class="main-title" style="font-size:calc(clamp(1.55rem, 3vw, 2.55rem) * var(--scale)); line-height:1.55;">
+                ${escapeHtml(s.closingTitle).replace(/\n/g, "<br/>")}
+              </h1>
+              <div class="gold-divider"><span class="gold-diamond"></span></div>
+              ${s.closingVerse ? `
+                <div class="scripture-block" style="border-top:none; margin-top:4px; padding-top:4px;">
+                  <p class="scripture-text" style="font-size:calc(clamp(1rem, 1.45vw, 1.3rem) * var(--scale));">“${escapeHtml(s.closingVerse)}”</p>
+                  ${s.closingRef ? `<div class="scripture-ref">${escapeHtml(s.closingRef)}</div>` : ""}
+                </div>
+              ` : ""}
+              ${s.churchName ? `<div style="margin-top:10px; font-size:14px; letter-spacing:0.22em; color:var(--ivory-soft);">${escapeHtml(s.churchName)}</div>` : ""}
+            </article>
+          `;
+        }
+
+        const m = slide.member;
+        const totalMembers = state.members.length;
+        const numLabel = String(slide.memberIndex + 1).padStart(2, "0") + " / " + String(totalMembers).padStart(2, "0");
+        const hasGratitude = Boolean((m.gratitude || "").trim());
+        const hasHope = Boolean((m.hope || "").trim());
+
+        const headerHtml = `
+          <div class="member-header">
+            <div class="member-order">성도의 고백 · ${numLabel}</div>
+            <div class="member-identity">
+              <h2 class="member-name">${escapeHtml(m.name || "익명의 성도")}</h2>
+              ${m.group ? `<span class="member-group">${escapeHtml(m.group)}</span>` : ""}
+            </div>
+          </div>
+        `;
+
+        // Single centered layout when only Hope/Prayer OR only Gratitude is provided
+        if (!hasGratitude || !hasHope) {
+          const isHopeOnly = hasHope;
+          const text = isHopeOnly ? m.hope : m.gratitude;
+          const year = isHopeOnly ? s.yearTo : s.yearFrom;
+          const label = isHopeOnly ? "소망 · 기도제목" : "감사";
+          const sizeClass = getTextSizeClass(text, true);
+          const isShort = (text || "").trim().length <= 72 && !/^\s*1[.)]/m.test(text || "");
+
+          return `
+            <article class="member-slide">
+              ${headerHtml}
+              <div class="single-pane-wrap">
+                <section class="story-pane single-centered ${isShort ? "short-prayer" : ""}" aria-label="${label}">
+                  <div class="pane-head">
+                    ${isShort ? `<span class="pane-rule-left"></span>` : ""}
+                    <span class="pane-year">${escapeHtml(year)}</span>
+                    <span class="pane-title">${label}</span>
+                    <span class="pane-rule"></span>
+                  </div>
+                  <div class="story-quote ${sizeClass}">${renderQuoteHtml(text)}</div>
+                </section>
+              </div>
+            </article>
+          `;
+        }
+
+        // Two-column connected layout ("감사와 소망을 잇다")
+        const gratClass = getTextSizeClass(m.gratitude, false);
+        const hopeClass = getTextSizeClass(m.hope, false);
+
+        return `
+          <article class="member-slide">
+            ${headerHtml}
+            <div class="connect-grid">
+              <section class="story-pane gratitude" aria-label="감사">
+                <div class="pane-head">
+                  <span class="pane-year">${escapeHtml(s.yearFrom)}</span>
+                  <span class="pane-title">감사</span>
+                  <span class="pane-rule"></span>
+                </div>
+                <div class="story-quote ${gratClass}">${renderQuoteHtml(m.gratitude)}</div>
+              </section>
+
+              <div class="connector-bridge" aria-hidden="true">
+                <span class="connector-line"></span>
+                <div class="connector-node">
+                  <span class="connector-star">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"/>
+                    </svg>
+                  </span>
+                  <span>잇다</span>
+                </div>
+                <span class="connector-line"></span>
+              </div>
+
+              <section class="story-pane hope" aria-label="소망">
+                <div class="pane-head">
+                  <span class="pane-year">${escapeHtml(s.yearTo)}</span>
+                  <span class="pane-title">소망</span>
+                  <span class="pane-rule"></span>
+                </div>
+                <div class="story-quote ${hopeClass}">${renderQuoteHtml(m.hope)}</div>
+              </section>
+            </div>
+          </article>
+        `;
+      }
+
+      function applyGlobalAppearance() {
+        document.documentElement.style.setProperty("--scale", state.settings.fontScale || 1);
+        const churchPrefix = state.settings.churchName ? state.settings.churchName + " " : "";
+        document.title = (state.settings.title || "감사와 소망을 잇다") + " — " + churchPrefix + "송구영신 예배 슬라이드 쇼";
+        topTitleMark.textContent = state.settings.title || "감사와 소망을 잇다";
+        topChurchMark.textContent = state.settings.churchName || "";
+        intervalSelect.value = String(state.settings.intervalSeconds || 10);
+        btnLoop.classList.toggle("active", !!state.settings.loop);
+      }
+
+      function renderIndexGrid() {
+        const slides = getSlides();
+        indexGrid.innerHTML = "";
+        slides.forEach((sl, idx) => {
+          const btn = document.createElement("button");
+          btn.className = "index-item" + (idx === currentIndex ? " current" : "");
+          if (sl.type === "cover") {
+            btn.innerHTML = `<span class="index-item-meta">01 · 오프닝</span><span>${escapeHtml(state.settings.title)}</span>`;
+          } else if (sl.type === "closing") {
+            btn.innerHTML = `<span class="index-item-meta">${String(idx + 1).padStart(2, "0")} · 엔딩</span><span>새해 축복 말씀</span>`;
+          } else {
+            const grp = sl.member.group ? " · " + sl.member.group : "";
+            btn.innerHTML = `<span class="index-item-meta">${String(idx + 1).padStart(2, "0")}${escapeHtml(grp)}</span><span>${escapeHtml(sl.member.name || "익명의 성도")}</span>`;
+          }
+          btn.addEventListener("click", () => {
+            renderSlide(idx, false);
+            indexPopover.classList.remove("open");
+          });
+          indexGrid.appendChild(btn);
+        });
+      }
+
+      function renderSlide(index, instant = false) {
+        const slides = getSlides();
+        if (slides.length === 0) return;
+        currentIndex = ((index % slides.length) + slides.length) % slides.length;
+        const slide = slides[currentIndex];
+
+        slideCounter.innerHTML = `<strong>${currentIndex + 1}</strong> / ${slides.length}`;
+        topTitleMark.style.opacity = slide.type === "cover" ? "0" : "1";
+        if (indexPopover.classList.contains("open")) renderIndexGrid();
+
+        const swap = () => {
+          slideShell.classList.remove("leaving", "visible");
+          slideShell.innerHTML = buildSlideMarkup(slide);
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              slideShell.classList.add("visible");
+            });
+          });
+          if (isPlaying) {
+            scheduleNextAuto();
+          } else {
+            progressBar.style.width = "0%";
+          }
+        };
+
+        if (instant || !slideShell.innerHTML) {
+          swap();
+        } else {
+          slideShell.classList.add("leaving");
+          clearTimeout(renderSlide._t);
+          renderSlide._t = setTimeout(swap, 420);
+        }
+      }
+
+      function nextSlide() {
+        const slides = getSlides();
+        if (currentIndex + 1 >= slides.length) {
+          if (state.settings.loop) {
+            renderSlide(0);
+          } else {
+            stopAutoPlay();
+            showToast("마지막 슬라이드입니다.");
+          }
+        } else {
+          renderSlide(currentIndex + 1);
+        }
+      }
+
+      function prevSlide() {
+        renderSlide(currentIndex - 1);
+      }
+
+      function scheduleNextAuto() {
+        clearTimeout(autoTimer);
+        cancelAnimationFrame(progressFrame);
+        const durationMs = Math.max(3, Number(state.settings.intervalSeconds) || 10) * 1000;
+        slideStartTime = performance.now();
+
+        function tick(now) {
+          if (!isPlaying) return;
+          const elapsed = now - slideStartTime;
+          const pct = Math.min(100, (elapsed / durationMs) * 100);
+          progressBar.style.width = pct + "%";
+          if (elapsed < durationMs) {
+            progressFrame = requestAnimationFrame(tick);
+          }
+        }
+        progressFrame = requestAnimationFrame(tick);
+
+        autoTimer = setTimeout(() => {
+          if (isPlaying) nextSlide();
+        }, durationMs);
+      }
+
+      function startAutoPlay() {
+        isPlaying = true;
+        playIcon.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`;
+        playLabel.textContent = "일시정지";
+        scheduleNextAuto();
+        resetUiIdleTimer();
+        if (bgmAutoStart.checked && bgmState.dataUrl && bgmAudio.paused) {
+          playBgmSmooth();
+        }
+      }
+
+      function stopAutoPlay() {
+        isPlaying = false;
+        clearTimeout(autoTimer);
+        cancelAnimationFrame(progressFrame);
+        progressBar.style.width = "0%";
+        playIcon.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
+        playLabel.textContent = "자동 재생";
+      }
+
+      function toggleAutoPlay() {
+        if (isPlaying) stopAutoPlay();
+        else startAutoPlay();
+      }
+
+      function toggleBlackout(force) {
+        isBlackout = typeof force === "boolean" ? force : !isBlackout;
+        blackoutScreen.classList.toggle("active", isBlackout);
+        btnBlackout.classList.toggle("active", isBlackout);
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {
+            showToast("이 화면에서는 브라우저 전체화면(F11)을 사용해 주세요.");
+          });
+        } else {
+          document.exitFullscreen?.();
+        }
+      }
+
+      // Auto-hide floating control bar during presentation
+      function showControlsTemporarily() {
+        if (forceHideControls) return;
+        controlBar.classList.remove("hidden-ui");
+        resetUiIdleTimer();
+      }
+
+      function resetUiIdleTimer() {
+        clearTimeout(uiIdleTimer);
+        if (editorDrawer.classList.contains("open") || bgmPopover.classList.contains("open") || indexPopover.classList.contains("open")) return;
+        uiIdleTimer = setTimeout(() => {
+          if (isPlaying && !controlBar.matches(":hover")) {
+            controlBar.classList.add("hidden-ui");
+          }
+        }, 3200);
+      }
+
+      // Index Popover Controls
+      slideCounter.addEventListener("click", () => {
+        bgmPopover.classList.remove("open");
+        const willOpen = !indexPopover.classList.contains("open");
+        if (willOpen) renderIndexGrid();
+        indexPopover.classList.toggle("open", willOpen);
+      });
+
+      btnIndexClose.addEventListener("click", () => {
+        indexPopover.classList.remove("open");
+      });
+
+      // BGM Audio Controls (Drag-and-drop + IndexedDB persistence + Standalone HTML embed)
+      const BGM_DB_NAME = "gratitude_hope_bgm_db";
+      const BGM_STORE_NAME = "bgm";
+      let bgmState = { name: "", dataUrl: "" };
+      let bgmFadeInterval = null;
+
+      function openBgmDb() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) return reject(new Error("No IndexedDB"));
+          const req = indexedDB.open(BGM_DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(BGM_STORE_NAME)) {
+              db.createObjectStore(BGM_STORE_NAME);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function saveBgmToDb(payload) {
+        try {
+          const db = await openBgmDb();
+          const tx = db.transaction(BGM_STORE_NAME, "readwrite");
+          tx.objectStore(BGM_STORE_NAME).put(payload, STORAGE_KEY);
+        } catch (e) {}
+      }
+
+      async function loadBgmFromDb() {
+        try {
+          const db = await openBgmDb();
+          return await new Promise((resolve) => {
+            const tx = db.transaction(BGM_STORE_NAME, "readonly");
+            const req = tx.objectStore(BGM_STORE_NAME).get(STORAGE_KEY);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          });
+        } catch (e) {
+          return null;
+        }
+      }
+
+      async function clearBgmFromDb() {
+        try {
+          const db = await openBgmDb();
+          const tx = db.transaction(BGM_STORE_NAME, "readwrite");
+          tx.objectStore(BGM_STORE_NAME).delete(STORAGE_KEY);
+        } catch (e) {}
+      }
+
+      function fadeAudio(targetVol, pauseAfter = false) {
+        clearInterval(bgmFadeInterval);
+        const startVol = bgmAudio.volume;
+        const steps = 16;
+        let step = 0;
+        bgmFadeInterval = setInterval(() => {
+          step++;
+          const ratio = step / steps;
+          bgmAudio.volume = Math.max(0, Math.min(1, startVol + (targetVol - startVol) * ratio));
+          if (step >= steps) {
+            clearInterval(bgmFadeInterval);
+            if (pauseAfter) bgmAudio.pause();
+          }
+        }, 40);
+      }
+
+      function updateBgmUi() {
+        const hasAudio = Boolean(bgmState.dataUrl);
+        const label = hasAudio ? bgmState.name : "등록된 음원 없음";
+        bgmFileName.textContent = label;
+        settingsBgmStatus.textContent = hasAudio ? `✓ ${bgmState.name}` : "등록된 음원 없음";
+        btnBgmToggle.disabled = !hasAudio;
+        btnBgmClear.style.display = hasAudio ? "inline-flex" : "none";
+        if (!hasAudio) {
+          btnBgmToggle.textContent = "재생";
+          btnBgm.classList.remove("active");
+        }
+      }
+
+      let bgmObjectUrl = null;
+      let audioPromptEl = null;
+
+      function dataUrlToBlobUrl(dataUrl) {
+        try {
+          if (!dataUrl || !dataUrl.startsWith("data:")) return dataUrl;
+          const commaIdx = dataUrl.indexOf(",");
+          if (commaIdx === -1) return dataUrl;
+          const header = dataUrl.slice(5, commaIdx);
+          const mime = header.split(";")[0] || "audio/mpeg";
+          const bstr = atob(dataUrl.slice(commaIdx + 1));
+          const u8 = new Uint8Array(bstr.length);
+          for (let i = 0; i < bstr.length; i++) u8[i] = bstr.charCodeAt(i);
+          return URL.createObjectURL(new Blob([u8], { type: mime }));
+        } catch (e) {
+          return dataUrl;
+        }
+      }
+
+      function hideAudioPrompt() {
+        if (audioPromptEl) {
+          audioPromptEl.remove();
+          audioPromptEl = null;
+        }
+      }
+
+      function showAudioUnlockPrompt() {
+        if (audioPromptEl || !bgmState.dataUrl || !bgmAudio.paused) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = "♪ 여기를 터치하면 배경음악이 함께 재생됩니다";
+        btn.style.cssText = [
+          "position:fixed",
+          "top:clamp(58px, 8vh, 84px)",
+          "left:50%",
+          "transform:translateX(-50%)",
+          "z-index:30",
+          "padding:10px 20px",
+          "border-radius:999px",
+          "border:1px solid rgba(228,185,107,0.55)",
+          "background:rgba(13,22,40,0.88)",
+          "color:#F4D595",
+          "font-family:var(--font-sans)",
+          "font-size:13px",
+          "font-weight:500",
+          "cursor:pointer",
+          "backdrop-filter:blur(12px)",
+          "box-shadow:0 10px 30px rgba(0,0,0,0.45)",
+          "white-space:nowrap"
+        ].join(";");
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          playBgmSmooth();
+        });
+        document.body.appendChild(btn);
+        audioPromptEl = btn;
+      }
+
+      function playBgmSmooth(showPromptOnBlock = false) {
+        if (!bgmState.dataUrl) return;
+        bgmAudio.volume = 0;
+        bgmAudio.play().then(() => {
+          hideAudioPrompt();
+          fadeAudio(Number(bgmVolume.value), false);
+          btnBgmToggle.textContent = "일시정지";
+          btnBgm.classList.add("active");
+        }).catch(() => {
+          btnBgmToggle.textContent = "재생";
+          if (showPromptOnBlock) showAudioUnlockPrompt();
+        });
+      }
+
+      function applyBgmData(name, dataUrl, autoPlayNow = false) {
+        bgmState = { name: name || "배경음악", dataUrl: dataUrl || "" };
+        if (bgmObjectUrl) {
+          URL.revokeObjectURL(bgmObjectUrl);
+          bgmObjectUrl = null;
+        }
+        if (bgmState.dataUrl) {
+          bgmObjectUrl = dataUrlToBlobUrl(bgmState.dataUrl);
+          bgmAudio.src = bgmObjectUrl;
+          bgmAudio.load();
+        } else {
+          bgmAudio.removeAttribute("src");
+          bgmAudio.load();
+        }
+        updateBgmUi();
+        if (autoPlayNow && bgmState.dataUrl) {
+          playBgmSmooth(true);
+        }
+      }
+
+      // Unlock BGM on first user tap/click/keypress if autoplay was blocked
+      function unlockBgmOnFirstGesture() {
+        if (bgmState.dataUrl && bgmAudio.paused && bgmAutoStart.checked && isPlaying) {
+          playBgmSmooth(false);
+        }
+      }
+      document.addEventListener("pointerdown", unlockBgmOnFirstGesture, { once: true });
+      document.addEventListener("keydown", unlockBgmOnFirstGesture, { once: true });
+
+      function handleAudioFile(file) {
+        if (!file) return;
+        if (!file.type.startsWith("audio/") && !/\.(mp3|wav|m4a|ogg|aac|flac)$/i.test(file.name)) {
+          showToast("MP3, WAV, M4A 등 음원 파일을 선택해 주세요.");
+          return;
+        }
+        const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
+        showToast(`음원 불러오는 중... (${sizeMb} MB)`);
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = String(reader.result || "");
+          applyBgmData(file.name, dataUrl, true);
+          saveBgmToDb({ name: file.name, dataUrl });
+          showToast(`‘${file.name}’ 음원을 등록하고 재생합니다.`);
+        };
+        reader.onerror = () => {
+          showToast("음원 파일을 읽지 못했습니다. 다시 시도해 주세요.");
+        };
+        reader.readAsDataURL(file);
+      }
+
+      async function initBgm() {
+        try {
+          const embeddedBgmEl = document.getElementById("embedded-bgm");
+          if (embeddedBgmEl) {
+            const embeddedBgm = JSON.parse(embeddedBgmEl.textContent || "{}");
+            if (embeddedBgm && embeddedBgm.dataUrl) {
+              applyBgmData(embeddedBgm.name || "내장 예배 반주", embeddedBgm.dataUrl, true);
+              return;
+            }
+          }
+        } catch (e) {}
+        const savedBgm = await loadBgmFromDb();
+        if (savedBgm && savedBgm.dataUrl) {
+          applyBgmData(savedBgm.name, savedBgm.dataUrl, true);
+        } else {
+          updateBgmUi();
+        }
+      }
+
+      bgmFileInput.addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (file) handleAudioFile(file);
+        e.target.value = "";
+      });
+
+      btnSettingsUploadBgm.addEventListener("click", () => {
+        bgmFileInput.click();
+      });
+
+      ["dragenter", "dragover"].forEach((evt) => {
+        bgmDropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          bgmDropzone.classList.add("dragover");
+        });
+      });
+
+      ["dragleave", "drop"].forEach((evt) => {
+        bgmDropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          bgmDropzone.classList.remove("dragover");
+        });
+      });
+
+      bgmDropzone.addEventListener("drop", (e) => {
+        const file = e.dataTransfer?.files?.[0];
+        if (file) handleAudioFile(file);
+      });
+
+      btnBgmClear.addEventListener("click", () => {
+        fadeAudio(0, true);
+        bgmAudio.removeAttribute("src");
+        bgmAudio.load();
+        bgmState = { name: "", dataUrl: "" };
+        clearBgmFromDb();
+        updateBgmUi();
+        showToast("등록된 배경 음악을 제거했습니다.");
+      });
+
+      btnBgmToggle.addEventListener("click", () => {
+        if (!bgmState.dataUrl) return;
+        if (bgmAudio.paused) {
+          playBgmSmooth();
+        } else {
+          fadeAudio(0, true);
+          btnBgmToggle.textContent = "재생";
+          btnBgm.classList.remove("active");
+        }
+      });
+
+      bgmVolume.addEventListener("input", () => {
+        if (!bgmAudio.paused) bgmAudio.volume = Number(bgmVolume.value);
+      });
+
+      btnBgm.addEventListener("click", () => {
+        indexPopover.classList.remove("open");
+        bgmPopover.classList.toggle("open");
+      });
+
+      btnBgmClose.addEventListener("click", () => {
+        bgmPopover.classList.remove("open");
+      });
+
+      // Editor Drawer Logic
+      function openEditor() {
+        bgmPopover.classList.remove("open");
+        indexPopover.classList.remove("open");
+        syncSettingsToForm();
+        renderMembersEditor();
+        drawerBackdrop.classList.add("open");
+        editorDrawer.classList.add("open");
+        clearTimeout(uiIdleTimer);
+      }
+
+      function closeEditor() {
+        drawerBackdrop.classList.remove("open");
+        editorDrawer.classList.remove("open");
+        resetUiIdleTimer();
+      }
+
+      function renderMembersEditor() {
+        memberCountTab.textContent = state.members.length;
+        membersEditorList.innerHTML = "";
+
+        state.members.forEach((m, idx) => {
+          const card = document.createElement("div");
+          card.className = "member-card-edit";
+          card.innerHTML = `
+            <div class="member-card-top">
+              <span class="member-badge">#${idx + 1} 슬라이드</span>
+              <div class="card-actions">
+                <button class="btn ghost sm" data-act="preview" title="이 슬라이드 바로 보기">미리보기</button>
+                <button class="btn ghost sm" data-act="up" ${idx === 0 ? "disabled" : ""} title="위로 이동">↑</button>
+                <button class="btn ghost sm" data-act="down" ${idx === state.members.length - 1 ? "disabled" : ""} title="아래로 이동">↓</button>
+                <button class="btn danger sm" data-act="delete" title="삭제">삭제</button>
+              </div>
+            </div>
+            <div class="field-row">
+              <input class="text-input" data-field="name" placeholder="성도 이름 (예: 오석원 집사)" value="${escapeHtml(m.name)}" />
+              <input class="text-input" data-field="group" placeholder="구역·전도회 (선택)" value="${escapeHtml(m.group)}" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">${escapeHtml(state.settings.yearFrom)} 감사 (비워두면 소망·기도제목 단독 슬라이드로 표시)</label>
+              <textarea class="text-area" data-field="gratitude" placeholder="올 한 해 감사했던 제목을 입력하세요 (선택)">${escapeHtml(m.gratitude)}</textarea>
+            </div>
+            <div class="field-group">
+              <label class="field-label">${escapeHtml(state.settings.yearTo)} 소망 · 기도제목</label>
+              <textarea class="text-area" data-field="hope" placeholder="새해에 품은 소망과 기도제목을 입력하세요">${escapeHtml(m.hope)}</textarea>
+            </div>
+          `;
+
+          card.querySelectorAll("[data-field]").forEach((el) => {
+            el.addEventListener("input", () => {
+              state.members[idx][el.dataset.field] = el.value;
+              saveState();
+              if (currentIndex === idx + 1) {
+                renderSlide(currentIndex, true);
+              }
+            });
+          });
+
+          card.querySelector('[data-act="preview"]').addEventListener("click", () => {
+            renderSlide(idx + 1, false);
+          });
+
+          card.querySelector('[data-act="up"]').addEventListener("click", () => {
+            if (idx === 0) return;
+            const tmp = state.members[idx - 1];
+            state.members[idx - 1] = state.members[idx];
+            state.members[idx] = tmp;
+            saveState();
+            renderMembersEditor();
+            renderSlide(idx, true);
+          });
+
+          card.querySelector('[data-act="down"]').addEventListener("click", () => {
+            if (idx >= state.members.length - 1) return;
+            const tmp = state.members[idx + 1];
+            state.members[idx + 1] = state.members[idx];
+            state.members[idx] = tmp;
+            saveState();
+            renderMembersEditor();
+            renderSlide(idx + 2, true);
+          });
+
+          card.querySelector('[data-act="delete"]').addEventListener("click", () => {
+            state.members.splice(idx, 1);
+            saveState();
+            renderMembersEditor();
+            renderSlide(Math.min(currentIndex, getSlides().length - 1), true);
+            showToast("슬라이드를 삭제했습니다.");
+          });
+
+          membersEditorList.appendChild(card);
+        });
+      }
+
+      document.getElementById("btn-add-member").addEventListener("click", () => {
+        state.members.push({
+          name: "새 성도님",
+          group: "",
+          gratitude: "",
+          hope: ""
+        });
+        saveState();
+        renderMembersEditor();
+        renderSlide(state.members.length, false);
+        membersEditorList.lastElementChild?.scrollIntoView({ behavior: "smooth", block: "center" });
+        showToast("새 슬라이드를 추가했습니다.");
+      });
+
+      // Bulk Text & CSV Parser
+      function parseCsvLine(line, delimiter) {
+        const result = [];
+        let cur = "";
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQuotes && line[i + 1] === '"') {
+              cur += '"';
+              i++;
+            } else {
+              inQuotes = !inQuotes;
+            }
+          } else if (ch === delimiter && !inQuotes) {
+            result.push(cur.trim());
+            cur = "";
+          } else {
+            cur += ch;
+          }
+        }
+        result.push(cur.trim());
+        return result;
+      }
+
+      function parseBulkRecords(rawText) {
+        const text = (rawText || "").replace(/^\uFEFF/, "").trim();
+        if (!text) return [];
+
+        const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const parsed = [];
+
+        lines.forEach((line, i) => {
+          let cols;
+          if (line.includes("\t")) cols = line.split("\t").map(c => c.trim());
+          else if (line.includes("|")) cols = line.split("|").map(c => c.trim());
+          else cols = parseCsvLine(line, ",");
+
+          if (cols.length < 2) return;
+
+          if (i === 0 && /이름|성명|name/i.test(cols[0]) && /감사|소망|기도|gratitude/i.test(cols.join(" "))) {
+            return;
+          }
+
+          if (cols.length >= 4) {
+            parsed.push({
+              name: cols[0] || "익명의 성도",
+              group: cols[1] || "",
+              gratitude: (cols[2] || "").replace(/\\n/g, "\n"),
+              hope: (cols[3] || "").replace(/\\n/g, "\n")
+            });
+          } else if (cols.length === 3) {
+            parsed.push({
+              name: cols[0] || "익명의 성도",
+              group: "",
+              gratitude: (cols[1] || "").replace(/\\n/g, "\n"),
+              hope: (cols[2] || "").replace(/\\n/g, "\n")
+            });
+          } else {
+            parsed.push({
+              name: cols[0] || "익명의 성도",
+              group: "",
+              gratitude: "",
+              hope: (cols[1] || "").replace(/\\n/g, "\n")
+            });
+          }
+        });
+        return parsed;
+      }
+
+      function applyBulk(mode) {
+        const raw = document.getElementById("bulk-textarea").value;
+        const items = parseBulkRecords(raw);
+        if (!items.length) {
+          showToast("인식된 내용이 없습니다. 구분자(탭, |, 쉼표)를 확인해 주세요.");
+          return;
+        }
+        if (mode === "replace") {
+          state.members = items;
+        } else {
+          state.members = state.members.concat(items);
+        }
+        saveState();
+        renderMembersEditor();
+        renderSlide(1, false);
+        document.getElementById("bulk-textarea").value = "";
+        showToast(`${items.length}명의 감사와 소망을 반영했습니다.`);
+        switchTab("members");
+      }
+
+      document.getElementById("btn-bulk-replace").addEventListener("click", () => applyBulk("replace"));
+      document.getElementById("btn-bulk-append").addEventListener("click", () => applyBulk("append"));
+
+      document.getElementById("file-import-input").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const content = String(reader.result || "");
+          if (file.name.toLowerCase().endsWith(".json")) {
+            try {
+              const obj = JSON.parse(content);
+              if (obj.settings && Array.isArray(obj.members)) {
+                state.settings = Object.assign({}, state.settings, obj.settings);
+                state.members = obj.members;
+                saveState();
+                applyGlobalAppearance();
+                syncSettingsToForm();
+                renderMembersEditor();
+                renderSlide(0, true);
+                showToast("JSON 백업을 불러왔습니다.");
+              }
+            } catch {
+              showToast("올바른 JSON 파일이 아닙니다.");
+            }
+          } else {
+            const items = parseBulkRecords(content);
+            if (!items.length) {
+              showToast("CSV에서 성도 목록을 찾지 못했습니다.");
+              return;
+            }
+            state.members = items;
+            saveState();
+            renderMembersEditor();
+            renderSlide(1, false);
+            showToast(`CSV에서 ${items.length}명의 내용을 불러왔습니다.`);
+            switchTab("members");
+          }
+          e.target.value = "";
+        };
+        reader.readAsText(file, "UTF-8");
+      });
+
+      document.getElementById("btn-download-csv-sample").addEventListener("click", () => {
+        const bom = "\uFEFF";
+        const rows = [
+          ["이름", "소속(선택)", "감사 내용", "소망·기도제목"],
+          ...state.members.map(m => [m.name, m.group, m.gratitude.replace(/\n/g, " "), m.hope.replace(/\n/g, " ")])
+        ];
+        const csv = bom + rows.map(r => r.map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(",")).join("\n");
+        downloadBlob(new Blob([csv], { type: "text/csv;charset=utf-8" }), "다산로교회_감사와_소망을_잇다.csv");
+        showToast("현재 성도 목록을 CSV로 저장했습니다.");
+      });
+
+      // Settings Form Binding
+      const settingFields = [
+        ["set-title", "title"],
+        ["set-church", "churchName"],
+        ["set-kicker", "kicker"],
+        ["set-year-from", "yearFrom"],
+        ["set-year-to", "yearTo"],
+        ["set-subtitle", "subtitle"],
+        ["set-open-verse", "openingVerse"],
+        ["set-open-ref", "openingRef"],
+        ["set-close-title", "closingTitle"],
+        ["set-close-verse", "closingVerse"],
+        ["set-close-ref", "closingRef"],
+        ["set-scale", "fontScale"]
+      ];
+
+      function syncSettingsToForm() {
+        settingFields.forEach(([id, key]) => {
+          const el = document.getElementById(id);
+          if (el) el.value = state.settings[key] ?? "";
+        });
+      }
+
+      settingFields.forEach(([id, key]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const evt = el.tagName === "SELECT" ? "change" : "input";
+        el.addEventListener(evt, () => {
+          state.settings[key] = key === "fontScale" ? Number(el.value) : el.value;
+          saveState();
+          applyGlobalAppearance();
+          renderSlide(currentIndex, true);
+        });
+      });
+
+      // Standalone HTML Export
+      function downloadBlob(blob, filename) {
+        const a = document.createElement("a");
+        const url = URL.createObjectURL(blob);
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      document.getElementById("btn-export-html").addEventListener("click", () => {
+        const cloneDoc = document.documentElement.cloneNode(true);
+        cloneDoc.querySelector("#slide-shell").innerHTML = "";
+        cloneDoc.querySelector("#slide-shell").className = "slide-shell";
+        cloneDoc.querySelector("#progress-bar").style.width = "0%";
+        cloneDoc.querySelector("#editor-drawer").classList.remove("open");
+        cloneDoc.querySelector("#drawer-backdrop").classList.remove("open");
+        cloneDoc.querySelector("#bgm-popover").classList.remove("open");
+        cloneDoc.querySelector("#index-popover").classList.remove("open");
+        cloneDoc.querySelector("#blackout-screen").classList.remove("active");
+        cloneDoc.querySelector("#control-bar").classList.remove("hidden-ui");
+        cloneDoc.querySelector("#toast").classList.remove("show");
+        cloneDoc.querySelector("#members-editor-list").innerHTML = "";
+        cloneDoc.querySelector("#index-grid").innerHTML = "";
+        cloneDoc.querySelector("#bgm-audio")?.removeAttribute("src");
+
+        const exportPayload = deepClone(state);
+        exportPayload.exportId = "export-" + Date.now();
+        const safeJson = JSON.stringify(exportPayload, null, 2).replace(/<\/script/gi, "<\\/script");
+        cloneDoc.querySelector("#embedded-data").textContent = "\n" + safeJson + "\n";
+
+        const bgmPayload = bgmState.dataUrl ? { name: bgmState.name, dataUrl: bgmState.dataUrl } : { name: "", dataUrl: "" };
+        const safeBgmJson = JSON.stringify(bgmPayload).replace(/<\/script/gi, "<\\/script");
+        const embeddedBgmEl = cloneDoc.querySelector("#embedded-bgm");
+        if (embeddedBgmEl) embeddedBgmEl.textContent = safeBgmJson;
+
+        const fullHtml = "<!DOCTYPE html>\n" + cloneDoc.outerHTML;
+        const prefix = state.settings.churchName ? state.settings.churchName + "_" : "";
+        const safeName = (prefix + (state.settings.title || "감사와_소망을_잇다")).replace(/[\\/:*?"<>|\s]+/g, "_");
+        downloadBlob(new Blob([fullHtml], { type: "text/html;charset=utf-8" }), safeName + "_슬라이드쇼.html");
+        showToast(bgmState.dataUrl ? "배경 음악이 포함된 완성본 HTML 파일을 저장했습니다." : "완성본 HTML 파일을 저장했습니다.");
+      });
+
+      document.getElementById("btn-export-json").addEventListener("click", () => {
+        const json = JSON.stringify(state, null, 2);
+        downloadBlob(new Blob([json], { type: "application/json;charset=utf-8" }), "다산로교회_감사와_소망을_잇다_백업.json");
+        showToast("JSON 백업 파일을 저장했습니다.");
+      });
+
+      document.getElementById("btn-reset-default").addEventListener("click", () => {
+        if (!confirm("처음 저장된 다산로교회 성도 목록으로 되돌릴까요?")) return;
+        state = deepClone(DEFAULT_DATA);
+        saveState();
+        applyGlobalAppearance();
+        syncSettingsToForm();
+        renderMembersEditor();
+        renderSlide(0, true);
+        showToast("초기 저장 목록으로 복원했습니다.");
+      });
+
+      // Tabs
+      function switchTab(tabName) {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabName));
+      }
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // Control Bar Events
+      btnPrev.addEventListener("click", prevSlide);
+      btnNext.addEventListener("click", nextSlide);
+      btnPlay.addEventListener("click", toggleAutoPlay);
+      btnBlackout.addEventListener("click", () => toggleBlackout());
+      blackoutScreen.addEventListener("click", () => toggleBlackout(false));
+      btnEditor.addEventListener("click", openEditor);
+      btnCloseDrawer.addEventListener("click", closeEditor);
+      drawerBackdrop.addEventListener("click", closeEditor);
+      btnFullscreen.addEventListener("click", toggleFullscreen);
+
+      intervalSelect.addEventListener("change", () => {
+        state.settings.intervalSeconds = Number(intervalSelect.value);
+        saveState();
+        if (isPlaying) scheduleNextAuto();
+      });
+
+      btnLoop.addEventListener("click", () => {
+        state.settings.loop = !state.settings.loop;
+        btnLoop.classList.toggle("active", state.settings.loop);
+        saveState();
+        showToast(state.settings.loop ? "반복 재생을 켰습니다." : "반복 재생을 껐습니다.");
+      });
+
+      // Touch swipe support on stage
+      let touchStartX = 0;
+      stage.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+        showControlsTemporarily();
+      }, { passive: true });
+
+      stage.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 48) {
+          if (dx < 0) nextSlide();
+          else prevSlide();
+        }
+      }, { passive: true });
+
+      document.addEventListener("mousemove", showControlsTemporarily, { passive: true });
+
+      // Keyboard Shortcuts
+      document.addEventListener("keydown", (e) => {
+        const activeTag = document.activeElement?.tagName;
+        const isTyping = activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT";
+
+        if (e.key === "Escape") {
+          if (isBlackout) toggleBlackout(false);
+          else if (editorDrawer.classList.contains("open")) closeEditor();
+          else if (bgmPopover.classList.contains("open")) bgmPopover.classList.remove("open");
+          else if (indexPopover.classList.contains("open")) indexPopover.classList.remove("open");
+          return;
+        }
+        if (isTyping) return;
+
+        if (e.key === "ArrowRight" || e.key === "PageDown") {
+          e.preventDefault();
+          nextSlide();
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          e.preventDefault();
+          prevSlide();
+        } else if (e.code === "Space") {
+          e.preventDefault();
+          toggleAutoPlay();
+        } else if (e.key.toLowerCase() === "f") {
+          e.preventDefault();
+          toggleFullscreen();
+        } else if (e.key.toLowerCase() === "b") {
+          e.preventDefault();
+          toggleBlackout();
+        } else if (e.key.toLowerCase() === "e") {
+          e.preventDefault();
+          if (editorDrawer.classList.contains("open")) closeEditor();
+          else openEditor();
+        } else if (e.key.toLowerCase() === "h") {
+          e.preventDefault();
+          forceHideControls = !forceHideControls;
+          controlBar.classList.toggle("hidden-ui", forceHideControls);
+          showToast(forceHideControls ? "하단 컨트롤 바를 숨겼습니다. (H로 다시 표시)" : "하단 컨트롤 바를 표시합니다.");
+        }
+      });
+
+      // Serene Night Sky & Warm Candlelight Motes Canvas
+      function initNightSky() {
+        const canvas = document.getElementById("night-sky");
+        const ctx = canvas.getContext("2d");
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let width = 0, height = 0, dpr = 1;
+        let stars = [];
+        let motes = [];
+
+        function resize() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = width * dpr;
+          canvas.height = height * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const starCount = Math.min(110, Math.max(48, Math.floor((width * height) / 15000)));
+          stars = Array.from({ length: starCount }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height * 0.78,
+            r: Math.random() * 1.35 + 0.35,
+            baseAlpha: Math.random() * 0.5 + 0.18,
+            speed: Math.random() * 0.0008 + 0.0003,
+            phase: Math.random() * Math.PI * 2,
+            warm: Math.random() > 0.35
+          }));
+
+          const moteCount = Math.min(26, Math.max(12, Math.floor(width / 62)));
+          motes = Array.from({ length: moteCount }, () => createMote(true));
+        }
+
+        function createMote(randomY) {
+          return {
+            x: Math.random() * width,
+            y: randomY ? height * 0.35 + Math.random() * height * 0.7 : height + Math.random() * 40,
+            r: Math.random() * 2.4 + 0.8,
+            vy: Math.random() * 0.24 + 0.08,
+            vx: (Math.random() - 0.5) * 0.12,
+            alpha: Math.random() * 0.32 + 0.08,
+            phase: Math.random() * Math.PI * 2
+          };
+        }
+
+        function draw(now) {
+          ctx.clearRect(0, 0, width, height);
+
+          for (const st of stars) {
+            const twinkle = prefersReduced ? 1 : (0.65 + 0.35 * Math.sin(now * st.speed + st.phase));
+            const a = st.baseAlpha * twinkle;
+            ctx.beginPath();
+            ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+            ctx.fillStyle = st.warm
+              ? `rgba(248, 224, 172, ${a.toFixed(3)})`
+              : `rgba(222, 232, 250, ${a.toFixed(3)})`;
+            ctx.fill();
+          }
+
+          for (const m of motes) {
+            if (!prefersReduced) {
+              m.y -= m.vy;
+              m.x += m.vx + Math.sin(now * 0.0005 + m.phase) * 0.08;
+              if (m.y < height * 0.12) {
+                Object.assign(m, createMote(false));
+              }
+            }
+            const verticalFade = Math.min(1, Math.max(0, (m.y - height * 0.12) / (height * 0.35)))
+                               * Math.min(1, Math.max(0, (height - m.y + 30) / 140));
+            const a = m.alpha * verticalFade;
+            if (a <= 0.005) continue;
+
+            const grad = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 3.2);
+            grad.addColorStop(0, `rgba(246, 206, 128, ${a.toFixed(3)})`);
+            grad.addColorStop(1, "rgba(246, 206, 128, 0)");
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(m.x, m.y, m.r * 3.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          if (!prefersReduced) {
+            requestAnimationFrame(draw);
+          }
+        }
+
+        window.addEventListener("resize", resize);
+        resize();
+        requestAnimationFrame(draw);
+      }
+
+      // Initialize
+      applyGlobalAppearance();
+      renderSlide(0, true);
+      initNightSky();
+      initBgm();
+      startAutoPlay();
+    })();
+  </script>
+</body>
+</html>
