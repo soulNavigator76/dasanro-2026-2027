@@ -1579,7 +1579,7 @@
   <!-- Embedded Presentation Data -->
   <script id="embedded-data" type="application/json">
 {
-  "exportId": "dasanro-2026-2027-v5",
+  "exportId": "dasanro-2026-2027-v6",
   "settings": {
     "title": "감사와 소망을 잇다",
     "kicker": "2026 — 2027 송구영신 예배",
@@ -2347,50 +2347,66 @@
         }
       }
 
-      function showAudioUnlockPrompt() {
+      function showStartWithMusicPrompt() {
         if (audioPromptEl || !bgmState.dataUrl || !bgmAudio.paused) return;
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.textContent = "♪ 여기를 터치하면 배경음악이 함께 재생됩니다";
+        btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>슬라이드 쇼 시작 (음악 함께 재생)</span>`;
         btn.style.cssText = [
           "position:fixed",
-          "top:clamp(58px, 8vh, 84px)",
+          "bottom:clamp(84px, 12vh, 118px)",
           "left:50%",
           "transform:translateX(-50%)",
           "z-index:30",
-          "padding:10px 20px",
+          "display:inline-flex",
+          "align-items:center",
+          "gap:9px",
+          "padding:13px 26px",
           "border-radius:999px",
-          "border:1px solid rgba(228,185,107,0.55)",
-          "background:rgba(13,22,40,0.88)",
-          "color:#F4D595",
+          "border:1px solid rgba(244,213,149,0.75)",
+          "background:linear-gradient(135deg, rgba(228,185,107,0.95), rgba(204,154,72,0.95))",
+          "color:#09101E",
           "font-family:var(--font-sans)",
-          "font-size:13px",
-          "font-weight:500",
+          "font-size:15px",
+          "font-weight:700",
+          "letter-spacing:0.02em",
           "cursor:pointer",
-          "backdrop-filter:blur(12px)",
-          "box-shadow:0 10px 30px rgba(0,0,0,0.45)",
-          "white-space:nowrap"
+          "box-shadow:0 14px 38px rgba(0,0,0,0.55), 0 0 28px rgba(228,185,107,0.35)",
+          "white-space:nowrap",
+          "transition:transform 0.2s ease, box-shadow 0.2s ease"
         ].join(";");
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
-          playBgmSmooth();
+          hideAudioPrompt();
+          playBgmSmooth(false);
+          if (!isPlaying) startAutoPlay();
         });
         document.body.appendChild(btn);
         audioPromptEl = btn;
       }
 
       function playBgmSmooth(showPromptOnBlock = false) {
-        if (!bgmState.dataUrl) return;
+        if (!bgmState.dataUrl) return Promise.resolve(false);
         bgmAudio.volume = 0;
-        bgmAudio.play().then(() => {
-          hideAudioPrompt();
-          fadeAudio(Number(bgmVolume.value), false);
-          btnBgmToggle.textContent = "일시정지";
-          btnBgm.classList.add("active");
-        }).catch(() => {
-          btnBgmToggle.textContent = "재생";
-          if (showPromptOnBlock) showAudioUnlockPrompt();
-        });
+        const p = bgmAudio.play();
+        if (p && typeof p.then === "function") {
+          return p.then(() => {
+            hideAudioPrompt();
+            fadeAudio(Number(bgmVolume.value), false);
+            btnBgmToggle.textContent = "일시정지";
+            btnBgm.classList.add("active");
+            return true;
+          }).catch(() => {
+            btnBgmToggle.textContent = "재생";
+            if (showPromptOnBlock) showStartWithMusicPrompt();
+            return false;
+          });
+        }
+        hideAudioPrompt();
+        fadeAudio(Number(bgmVolume.value), false);
+        btnBgmToggle.textContent = "일시정지";
+        btnBgm.classList.add("active");
+        return Promise.resolve(true);
       }
 
       function applyBgmData(name, dataUrl, autoPlayNow = false) {
@@ -2400,6 +2416,8 @@
           bgmObjectUrl = null;
         }
         if (bgmState.dataUrl) {
+          bgmAudio.preload = "auto";
+          bgmAudio.setAttribute("playsinline", "");
           bgmObjectUrl = dataUrlToBlobUrl(bgmState.dataUrl);
           bgmAudio.src = bgmObjectUrl;
           bgmAudio.load();
@@ -2409,18 +2427,22 @@
         }
         updateBgmUi();
         if (autoPlayNow && bgmState.dataUrl) {
-          playBgmSmooth(true);
+          return playBgmSmooth(true);
         }
+        return Promise.resolve(false);
       }
 
-      // Unlock BGM on first user tap/click/keypress if autoplay was blocked
-      function unlockBgmOnFirstGesture() {
-        if (bgmState.dataUrl && bgmAudio.paused && bgmAutoStart.checked && isPlaying) {
-          playBgmSmooth(false);
-        }
+      // If browser blocked autoplay, any tap/click on the stage or Space/Enter starts slides + music together
+      function startSyncedOnGesture(e) {
+        if (!audioPromptEl) return;
+        if (e.type === "keydown" && e.code !== "Space" && e.key !== "Enter") return;
+        if (e.target && e.target.closest && (e.target.closest("#editor-drawer") || e.target.closest("#bgm-popover") || e.target.closest("#index-popover") || e.target.closest("#control-bar"))) return;
+        hideAudioPrompt();
+        playBgmSmooth(false);
+        if (!isPlaying) startAutoPlay();
       }
-      document.addEventListener("pointerdown", unlockBgmOnFirstGesture, { once: true });
-      document.addEventListener("keydown", unlockBgmOnFirstGesture, { once: true });
+      stage.addEventListener("click", startSyncedOnGesture);
+      document.addEventListener("keydown", startSyncedOnGesture);
 
       function handleAudioFile(file) {
         if (!file) return;
@@ -2443,22 +2465,28 @@
         reader.readAsDataURL(file);
       }
 
-      async function initBgm() {
+      async function initBgmAndAutoStart() {
+        let loaded = false;
         try {
           const embeddedBgmEl = document.getElementById("embedded-bgm");
           if (embeddedBgmEl) {
             const embeddedBgm = JSON.parse(embeddedBgmEl.textContent || "{}");
             if (embeddedBgm && embeddedBgm.dataUrl) {
-              applyBgmData(embeddedBgm.name || "내장 예배 반주", embeddedBgm.dataUrl, true);
+              loaded = true;
+              const started = await applyBgmData(embeddedBgm.name || "내장 예배 반주", embeddedBgm.dataUrl, true);
+              if (started) startAutoPlay();
               return;
             }
           }
         } catch (e) {}
         const savedBgm = await loadBgmFromDb();
         if (savedBgm && savedBgm.dataUrl) {
-          applyBgmData(savedBgm.name, savedBgm.dataUrl, true);
+          loaded = true;
+          const started = await applyBgmData(savedBgm.name, savedBgm.dataUrl, true);
+          if (started) startAutoPlay();
         } else {
           updateBgmUi();
+          if (!loaded) startAutoPlay();
         }
       }
 
@@ -3060,8 +3088,7 @@
       applyGlobalAppearance();
       renderSlide(0, true);
       initNightSky();
-      initBgm();
-      startAutoPlay();
+      initBgmAndAutoStart();
     })();
   </script>
 </body>
