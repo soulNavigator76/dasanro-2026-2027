@@ -27,6 +27,8 @@
       --panel-border: rgba(228, 185, 107, 0.2);
       --font-serif: "Nanum Myeongjo", "Noto Serif KR", "AppleMyungjo", "Batang", "HCR Batang", Georgia, serif;
       --font-sans: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      --slide-font: var(--font-sans);
+      --slide-weight: 600;
       --scale: 1;
     }
 
@@ -211,7 +213,7 @@
     }
 
     .main-title {
-      font-family: var(--font-sans);
+      font-family: var(--slide-font);
       font-size: calc(clamp(2.6rem, 6.4vw, 7.2rem) * var(--scale) * var(--fit));
       font-weight: 800;
       letter-spacing: 0.03em;
@@ -248,7 +250,7 @@
     }
 
     .service-subtitle {
-      font-family: var(--font-sans);
+      font-family: var(--slide-font);
       font-size: calc(clamp(1.35rem, 2.55vw, 2.95rem) * var(--scale) * var(--fit));
       line-height: 1.58;
       color: #F7F1E3;
@@ -267,7 +269,7 @@
     }
 
     .scripture-text {
-      font-family: var(--font-sans);
+      font-family: var(--slide-font);
       font-size: calc(clamp(1.18rem, 2.15vw, 2.45rem) * var(--scale) * var(--fit));
       line-height: 1.55;
       color: #FFFDF8;
@@ -328,7 +330,7 @@
     }
 
     .member-name {
-      font-family: var(--font-sans);
+      font-family: var(--slide-font);
       font-size: calc(clamp(2.1rem, 3.85vw, 4.4rem) * var(--scale) * var(--fit));
       font-weight: 800;
       color: #FFFDF8;
@@ -438,7 +440,7 @@
     }
 
     .pane-title {
-      font-family: var(--font-sans);
+      font-family: var(--slide-font);
       font-size: calc(clamp(1.2rem, 1.95vw, 2.25rem) * var(--scale) * var(--fit));
       letter-spacing: 0.12em;
       color: #FFFDF8;
@@ -453,9 +455,9 @@
 
     /* High-Legibility 20m Sanctuary Projection Typography */
     .story-quote {
-      font-family: var(--font-sans);
+      font-family: var(--slide-font);
       font-size: calc(clamp(1.42rem, 2.55vw, 3.05rem) * var(--scale) * var(--fit));
-      font-weight: 600;
+      font-weight: var(--slide-weight);
       line-height: 1.54;
       color: #FFFDF8;
       text-shadow: 0 2px 14px rgba(0, 0, 0, 0.72);
@@ -1584,14 +1586,31 @@
           <input id="set-close-ref" class="text-input" type="text" />
         </div>
 
-        <div class="field-group">
-          <label class="field-label" for="set-scale">글자 크기 조절 (예배당 스크린 맞춤)</label>
-          <select id="set-scale" class="text-input">
-            <option value="0.9">조금 작게 (90%)</option>
-            <option value="1">기본 크기 (100%)</option>
-            <option value="1.12">크게 — 예배당 프로젝터 추천 (112%)</option>
-            <option value="1.24">아주 크게 (124%)</option>
-          </select>
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label" for="set-font">글꼴(폰트) 선택</label>
+            <select id="set-font" class="text-input">
+              <option value="gothic-bold">예배당 굵은 고딕 (20m 추천)</option>
+              <option value="gothic-clean">깔끔한 고딕 (보통 굵기)</option>
+              <option value="serif">감성 명조체 (나눔명조·바탕)</option>
+              <option value="custom">PC 설치 폰트 직접 입력</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="set-scale">글자 크기 조절</label>
+            <select id="set-scale" class="text-input">
+              <option value="0.85">작게 (85%)</option>
+              <option value="1">100인치 기본 (100%)</option>
+              <option value="1.12">더 크게 (112%)</option>
+              <option value="1.24">아주 크게 (124%)</option>
+              <option value="1.35">최대 크게 (135%)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group" id="custom-font-group" style="display:none;">
+          <label class="field-label" for="set-custom-font">직접 사용할 폰트 이름 (PC에 설치된 한글 폰트명)</label>
+          <input id="set-custom-font" class="text-input" type="text" placeholder="예: 나눔스퀘어, 맑은 고딕, 에스코어드림, 함초롬돋움" />
         </div>
 
         <div class="field-group" style="margin-top:6px;">
@@ -1616,7 +1635,7 @@
   <!-- Embedded Presentation Data -->
   <script id="embedded-data" type="application/json">
 {
-  "exportId": "dasanro-2026-2027-v7",
+  "exportId": "dasanro-2026-2027-v8",
   "settings": {
     "title": "감사와 소망을 잇다",
     "kicker": "2026 — 2027 송구영신 예배",
@@ -1631,7 +1650,9 @@
     "closingRef": "시편 119편 105절",
     "fontScale": 1,
     "intervalSeconds": 10,
-    "loop": true
+    "loop": true,
+    "fontPreset": "gothic-bold",
+    "customFont": ""
   },
   "members": [
     {
@@ -2103,7 +2124,27 @@
       }
 
       function applyGlobalAppearance() {
-        document.documentElement.style.setProperty("--scale", state.settings.fontScale || 1);
+        const root = document.documentElement;
+        root.style.setProperty("--scale", state.settings.fontScale || 1);
+        const preset = state.settings.fontPreset || "gothic-bold";
+        const customGroup = document.getElementById("custom-font-group");
+        if (customGroup) customGroup.style.display = preset === "custom" ? "flex" : "none";
+
+        if (preset === "serif") {
+          root.style.setProperty("--slide-font", "var(--font-serif)");
+          root.style.setProperty("--slide-weight", "600");
+        } else if (preset === "gothic-clean") {
+          root.style.setProperty("--slide-font", "var(--font-sans)");
+          root.style.setProperty("--slide-weight", "400");
+        } else if (preset === "custom" && (state.settings.customFont || "").trim()) {
+          const safeFont = state.settings.customFont.trim().replace(/["';{}]/g, "");
+          root.style.setProperty("--slide-font", `"${safeFont}", var(--font-sans)`);
+          root.style.setProperty("--slide-weight", "600");
+        } else {
+          root.style.setProperty("--slide-font", "var(--font-sans)");
+          root.style.setProperty("--slide-weight", "600");
+        }
+
         const churchPrefix = state.settings.churchName ? state.settings.churchName + " " : "";
         document.title = (state.settings.title || "감사와 소망을 잇다") + " — " + churchPrefix + "송구영신 예배 슬라이드 쇼";
         topTitleMark.textContent = state.settings.title || "감사와 소망을 잇다";
@@ -2878,6 +2919,8 @@
         ["set-close-title", "closingTitle"],
         ["set-close-verse", "closingVerse"],
         ["set-close-ref", "closingRef"],
+        ["set-font", "fontPreset"],
+        ["set-custom-font", "customFont"],
         ["set-scale", "fontScale"]
       ];
 
